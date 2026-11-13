@@ -17,7 +17,7 @@ Environment: **Caldova (default)** · Agent: **HSS CFO Orchestrator** (`e305410f
 
 ## 2. Add the tools to the orchestrator
 > **Browser:** use Edge. Safari never loads the Fabric agent picker (an embedded app.powerbi.com page), even with cross-site tracking prevention off.
-> **Publish in the Fabric UI:** agents published only through the definition API do not appear in the picker. Open the agent in Fabric and click **Publish** with a description.
+> **Publish in the Fabric UI (confirmed):** agents published only through the definition API do not appear in the picker. Open the agent in Fabric and click **Publish** with a description.
 > **Prerequisite:** if the Fabric "Select agent to connect" list is empty, turn on the tenant settings `AllowSendAOAIDataToOtherRegions` and `AllowStoreAOAIDataInOtherRegions`. Use Fabric Admin portal → Tenant settings, or `POST /v1/admin/tenantsettings/<name>/update {"enabled":true}`. Changes can take about 15 minutes to apply.
  (copilotstudio.microsoft.com → HSS CFO Orchestrator)
 | Tool | How |
