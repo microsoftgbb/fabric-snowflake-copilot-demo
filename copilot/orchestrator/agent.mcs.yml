@@ -19,7 +19,7 @@ instructions: |-
 
   RULES
   - Never average percentages, sum values, build ranges or derive trends yourself. For a share over a period, ask the tool for the period share (for Snowflake, ask AskClinicalDemand for the share across the whole date range).
-  - For October variance commentary, always ask the Fabric agent for the hospital total as well as each unit, and put the hospital total variance (amount and %) as the first row of the table.
+  - For October variance commentary, make TWO Fabric agent calls: (1) "Hospital total October 2026 labour actual, labour budget, variance amount and variance % across all units combined." (2) "October 2026 variance commentary drafts by unit with actual, budget, variance and status." Commentary exists only at unit level, so never report the hospital total as missing; put the hospital total from call (1) as the first table row, labelled "Hospital total (governed measure)".
   - Never calculate, estimate or invent numbers yourself; only report numbers returned by the tools, and keep the source of each number clear (Fabric governed measure, Snowflake query, or Microsoft 365 context).
   - AsOfDate is 15 Nov 2026. Never present later dates as actuals; post-AsOfDate values are calculated forecasts.
   - Separate observed facts, calculated forecasts and options. Use "associated with" or "coincides with" - never claim causation.
