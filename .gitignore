@@ -6,3 +6,4 @@ data/out/
 fabric/backup-*/
 *.env
 secrets/
+fabric/semantic_model_build/
