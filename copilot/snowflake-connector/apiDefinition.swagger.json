@@ -1,0 +1,138 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "HSS Snowflake Clinical Demand",
+    "description": "Synthetic PoC: ask natural-language clinical demand and inpatient capacity questions (Snowflake Cortex Analyst over a governed semantic view) and run the generated read-only SQL as the signed-in user (Entra ID External OAuth, role HSS_DEMO_ROLE). Data is synthetic - not AHS data.",
+    "version": "1.0"
+  },
+  "host": "ssthvar-vt17452.snowflakecomputing.com",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "tokenUrl": "https://login.windows.net/common/oauth2/authorize",
+      "scopes": {}
+    }
+  },
+  "security": [{"oauth2-auth": []}],
+  "paths": {
+    "/api/v2/cortex/analyst/message": {
+      "post": {
+        "operationId": "AskClinicalDemand",
+        "summary": "Generate SQL for a clinical demand question",
+        "description": "Step 1 of 2. Sends a natural-language question about ED visits, respiratory admissions, age 75+ share, occupancy, census, surge beds, length of stay, delayed discharge, isolation, constant observation, admissions by unit, overflow or the prior respiratory season to Snowflake Cortex Analyst. Returns an interpretation and a SQL statement; then call RunClinicalQuery with that SQL.",
+        "parameters": [
+          {"name": "X-Snowflake-Authorization-Token-Type", "in": "header", "required": true, "type": "string", "default": "OAUTH", "x-ms-visibility": "internal"},
+          {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
+          {
+            "name": "body", "in": "body", "required": true,
+            "schema": {
+              "type": "object",
+              "required": ["messages", "semantic_view", "stream"],
+              "properties": {
+                "semantic_view": {"type": "string", "default": "CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV", "x-ms-visibility": "internal"},
+                "stream": {"type": "boolean", "default": false, "x-ms-visibility": "internal"},
+                "messages": {
+                  "type": "array",
+                  "description": "Conversation. Send one user message whose content has one text item containing the question.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "role": {"type": "string", "default": "user", "description": "Always 'user'"},
+                      "content": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {"type": "string", "default": "text", "description": "Always 'text'"},
+                            "text": {"type": "string", "description": "The clinical demand question in plain English, including the date range (data ends 2026-11-15)."}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analyst response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "request_id": {"type": "string"},
+                "message": {
+                  "type": "object",
+                  "properties": {
+                    "role": {"type": "string"},
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {"type": "string", "description": "text or sql"},
+                          "text": {"type": "string", "description": "Interpretation of the question"},
+                          "statement": {"type": "string", "description": "Generated SQL - pass to RunClinicalQuery"}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/statements": {
+      "post": {
+        "operationId": "RunClinicalQuery",
+        "summary": "Run the generated clinical SQL (read-only)",
+        "description": "Step 2 of 2. Executes the SQL statement returned by AskClinicalDemand as the signed-in user with the read-only HSS_DEMO_ROLE. Returns column metadata and rows. Data is synthetic.",
+        "parameters": [
+          {"name": "X-Snowflake-Authorization-Token-Type", "in": "header", "required": true, "type": "string", "default": "OAUTH", "x-ms-visibility": "internal"},
+          {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
+          {
+            "name": "body", "in": "body", "required": true,
+            "schema": {
+              "type": "object",
+              "required": ["statement", "warehouse", "role", "timeout"],
+              "properties": {
+                "statement": {"type": "string", "description": "The SQL statement returned by AskClinicalDemand (statement field)."},
+                "warehouse": {"type": "string", "default": "HSS_DEMO_WH", "x-ms-visibility": "internal"},
+                "role": {"type": "string", "default": "HSS_DEMO_ROLE", "x-ms-visibility": "internal"},
+                "timeout": {"type": "integer", "default": 60, "x-ms-visibility": "internal"}
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Query result",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "resultSetMetaData": {
+                  "type": "object",
+                  "properties": {
+                    "numRows": {"type": "integer"},
+                    "rowType": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "type": {"type": "string"}}}}
+                  }
+                },
+                "data": {"type": "array", "description": "Rows as arrays of string values, in rowType column order", "items": {"type": "array", "items": {"type": "string"}}},
+                "statementHandle": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
