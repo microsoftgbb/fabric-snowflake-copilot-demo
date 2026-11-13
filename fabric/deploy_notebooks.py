@@ -37,6 +37,18 @@ HEADER = """# Fabric notebook source
 # META   }
 # META }
 """ % (LH, WS)
+PARAM_CELL = """
+# PARAMETERS CELL ********************
+
+%s
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+"""
 CELL = """
 # CELL ********************
 
@@ -97,7 +109,11 @@ def wait_lro(headers):
 
 
 def deploy(name, path):
-    content = HEADER + CELL % injector() + CELL % path.read_text()
+    src = path.read_text()
+    params = ""
+    if "\n# %% main\n" in src:
+        params, src = src.split("\n# %% main\n", 1)
+    content = HEADER + (PARAM_CELL % params if params else "") + CELL % injector() + CELL % src
     definition = {"format": "fabricGitSource", "parts": [{"path": "notebook-content.py", "payloadType": "InlineBase64",
                   "payload": base64.b64encode(content.encode()).decode()}]}
     _, _, items = call("GET", f"/workspaces/{WS}/items?type=Notebook")
@@ -117,8 +133,9 @@ def deploy(name, path):
     return nid
 
 
-def run(nid):
-    s, h, o = call("POST", f"/workspaces/{WS}/items/{nid}/jobs/instances?jobType=RunNotebook", {})
+def run(nid, params=None):
+    body = {"executionData": {"parameters": {k: {"value": v, "type": "string"} for k, v in (params or {}).items()}}} if params else {}
+    s, h, o = call("POST", f"/workspaces/{WS}/items/{nid}/jobs/instances?jobType=RunNotebook", body)
     loc = h.get("Location") or h.get("location")
     print("run", s)
     while loc:
@@ -133,13 +150,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run")
     ap.add_argument("--only")
+    ap.add_argument("--param", action="append", default=[], help="name=value notebook parameter")
     a = ap.parse_args()
     ids = {}
     for name, path in NOTEBOOKS.items():
         if path.exists() and (not a.only or a.only == name):
             ids[name] = deploy(name, path)
     if a.run:
-        status = run(ids[a.run])
+        status = run(ids[a.run], dict(p.split("=", 1) for p in a.param))
         sys.exit(0 if status == "Completed" else 1)
 
 
