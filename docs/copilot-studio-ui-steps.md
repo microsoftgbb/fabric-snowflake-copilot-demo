@@ -1,0 +1,38 @@
+# Copilot Studio wiring: the remaining UI steps (about 15 minutes)
+
+Everything else is deployed by script. These steps need an interactive sign-in or consent, so they're done in the UI.
+Environment: **Caldova (default)** · Agent: **HSS CFO Orchestrator** (`e305410f-09f0-4bd3-82cd-34e33608ed8a`)
+
+## 1. Snowflake connector: client secret and connection
+1. Get the secret (it never leaves Key Vault until you paste it):
+   ```bash
+   az keyvault secret show --vault-name kv-hssfin-923221 -n snowflake-connector-client-secret \
+     --subscription ME-Caldova63232896-dicasati-1 --query value -o tsv | pbcopy
+   ```
+2. Go to make.powerapps.com → Caldova (default) → **Custom connectors** → *HSS Snowflake Clinical Demand* → Edit → **Security**.
+   Confirm: OAuth 2.0 · Microsoft Entra ID · Client ID `d66dfe34-32eb-4bda-858c-c98a6dfd3edc` · Resource URL `api://b7b2a1a9-e8af-4fbc-adcb-352a11e5025a` · Tenant `95287129-…`. Paste the **client secret**, then **Update connector**.
+3. **Test** tab → New connection → sign in as `admin@caldova63232896.onmicrosoft.com` → run `AskClinicalDemand` with
+   `{"messages":[{"role":"user","content":[{"type":"text","text":"Respiratory admissions per day Nov 9-15 2026"}]}]}`, then `RunClinicalQuery` with the returned `statement`.
+
+## 2. Add the tools to the orchestrator (copilotstudio.microsoft.com → HSS CFO Orchestrator)
+| Tool | How |
+|---|---|
+| **Fabric Finance Predictive agent** | Agents → *Add an agent* → **Microsoft Fabric** → workspace *HSS Data & AI Ecosystem* → **07 - HSS Finance Predictive Agent**. Description: "Governed labour cost, budget, variance, pay-period and month-end forecasts, scenarios and commentary across Snowflake clinical and Oracle workforce/finance data." |
+| **Snowflake clinical demand** | Tools → *Add a tool* → **Custom connector** → *HSS Snowflake Clinical Demand* → add **AskClinicalDemand** and **RunClinicalQuery** (use the connection from step 1, authentication *End user credentials*). |
+| **Work IQ** | Tools → *Add a tool* → **Model Context Protocol** → *Work IQ* (Microsoft 365: mail, Teams, files). If it isn't listed, add **Knowledge → SharePoint/OneDrive** for the staged documents. |
+
+Leave the instructions as deployed (routing and guardrails are already set). Turn **web search off**.
+
+## 3. Publish
+- **Publish**, then go to Channels → **Teams and Microsoft 365 Copilot** → turn on *Make agent available in Microsoft 365 Copilot* → Add → *Availability options* → share with the demo users (or submit for admin approval).
+- In M365 Copilot (copilot.microsoft.com or Teams), open the agent from the **Agents** list.
+
+## 4. Optional: Snowflake Cortex Agent (after upgrading the trial)
+The trial blocks Cortex Agent runs and SQL-executing MCP tools. After upgrading to on-demand: Tools → *Add a tool* → **Model Context Protocol** → URL
+`https://ssthvar-vt17452.snowflakecomputing.com/api/v2/databases/CLINICAL_DEMO/schemas/AGENTS/mcp-servers/HSS_CLINICAL_MCP`,
+OAuth 2.0 using the same Entra apps. Tool `acute-care-clinical-agent` then replaces the two connector actions.
+
+## Verification
+- `python snowflake/test_entra_path.py`: Entra → Snowflake path (Analyst + SQL API as the signed-in user).
+- `python fabric/ask_agent.py 2293bc06-3d1f-4457-8273-8fc348c4e072 "<question>"`: Fabric agent.
+- `python fabric/validate_measures.py`: 75 measure checks against independent reference answers.
