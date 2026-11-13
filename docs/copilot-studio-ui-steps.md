@@ -11,6 +11,7 @@ Environment: **Caldova (default)** · Agent: **HSS CFO Orchestrator** (`e305410f
    ```
 2. Go to make.powerapps.com → Caldova (default) → **Custom connectors** → *HSS Snowflake Clinical Demand* → Edit → **Security**.
    Confirm: OAuth 2.0 · Microsoft Entra ID · Client ID `d66dfe34-32eb-4bda-858c-c98a6dfd3edc` · Resource URL `api://b7b2a1a9-e8af-4fbc-adcb-352a11e5025a` · Tenant `95287129-…`. Paste the **client secret**, then **Update connector**.
+   If sign-in fails with AADSTS50011, the connector is using its per-connector redirect URI. Add the URI quoted in the error to the client app's web redirect URIs (`az ad app update --id d66dfe34-… --web-redirect-uris <global> <per-connector>`).
 3. **Test** tab → New connection → sign in as `admin@caldova63232896.onmicrosoft.com` → run `AskClinicalDemand` with
    `{"messages":[{"role":"user","content":[{"type":"text","text":"Respiratory admissions per day Nov 9-15 2026"}]}]}`, then `RunClinicalQuery` with the returned `statement`.
 
