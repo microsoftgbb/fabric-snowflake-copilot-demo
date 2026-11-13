@@ -15,7 +15,9 @@ Environment: **Caldova (default)** · Agent: **HSS CFO Orchestrator** (`e305410f
 3. **Test** tab → New connection → sign in as `admin@caldova63232896.onmicrosoft.com` → run `AskClinicalDemand` with
    `{"messages":[{"role":"user","content":[{"type":"text","text":"Respiratory admissions per day Nov 9-15 2026"}]}]}`, then `RunClinicalQuery` with the returned `statement`.
 
-## 2. Add the tools to the orchestrator (copilotstudio.microsoft.com → HSS CFO Orchestrator)
+## 2. Add the tools to the orchestrator
+> **Prerequisite:** if the Fabric "Select agent to connect" list is empty, turn on the tenant settings `AllowSendAOAIDataToOtherRegions` and `AllowStoreAOAIDataInOtherRegions`. Use Fabric Admin portal → Tenant settings, or `POST /v1/admin/tenantsettings/<name>/update {"enabled":true}`. Changes can take about 15 minutes to apply.
+ (copilotstudio.microsoft.com → HSS CFO Orchestrator)
 | Tool | How |
 |---|---|
 | **Fabric Finance Predictive agent** | Agents → *Add an agent* → **Microsoft Fabric** → workspace *HSS Data & AI Ecosystem* → **07 - HSS Finance Predictive Agent**. Description: "Governed labour cost, budget, variance, pay-period and month-end forecasts, scenarios and commentary across Snowflake clinical and Oracle workforce/finance data." |
