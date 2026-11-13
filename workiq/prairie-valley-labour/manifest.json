@@ -1,0 +1,215 @@
+{
+  "$schema": "https://raw.githubusercontent.com/asofio/workiq-content-stager/main/skills/workiq-content-stager/stager/schema/manifest.schema.json",
+  "schemaVersion": 1,
+  "tenant": "caldova63232896.onmicrosoft.com",
+  "scenario": {
+    "id": "prairie-valley-labour",
+    "title": "Prairie Valley Regional Hospital: respiratory season labour pressure",
+    "summary": "Finance closed October at Prairie Valley Regional Hospital with a small labour overspend that hid premium-pay pressure in Medicine 2. In early November respiratory admissions of older patients climbed, Medicine 2 started taking respiratory overflow, sick calls rose and an incentive-shift program started. Finance, the CFO and the Medicine 2 unit manager discuss it over email and chat, and the CFO sets up a November labour outlook review.",
+    "organisation": {
+      "name": "Prairie Valley Regional Hospital",
+      "context": "A regional hospital in Alberta with three inpatient units in scope: Medicine 1 (36 beds), Medicine 2 (32 beds) and Respiratory/Isolation (22 beds). Fiscal year starts in April, so October is P7 and November is P8."
+    },
+    "timeZone": "America/Edmonton",
+    "anchorDate": "today",
+    "windowDays": 14,
+    "postingMode": "persona",
+    "pacing": {
+      "secondsBetweenItems": 20
+    }
+  },
+  "people": [
+    {
+      "key": "cfo",
+      "upn": "admin@caldova63232896.onmicrosoft.com",
+      "displayName": "Microsoft Administrator",
+      "role": "Chief Financial Officer; owns the labour budget and month-end forecast"
+    },
+    {
+      "key": "claudia",
+      "upn": "ClaudiaM@Caldova63232896.OnMicrosoft.com",
+      "displayName": "Claudia Mazzanti",
+      "role": "Senior Finance Analyst, Acute Medicine; drafts and approves month-end variance commentary"
+    },
+    {
+      "key": "david",
+      "upn": "DavidM@Caldova63232896.OnMicrosoft.com",
+      "displayName": "David Mallory",
+      "role": "Unit Manager, Medicine 2; budget holder for cost centre CC-MED2"
+    }
+  ],
+  "mail": [
+    {
+      "id": "oct-variance",
+      "from": "claudia",
+      "to": ["cfo"],
+      "cc": ["david"],
+      "subject": "October labour variance - draft commentary for review (P7)",
+      "importance": "normal",
+      "backdate": "D-8 09:10",
+      "body": "Hi,\n\nOctober (P7) labour for the three inpatient units closed at **$2,091,808** against a budget of $2,061,109, so **$30,700 (1.5%) over**.\n\n- **Respiratory/Isolation:** $43,125 (7.8%) over, mostly overtime ($32,645) and float pool ($31,259), partly offset by regular labour $14,046 under.\n- **Medicine 1:** $12,289 (1.5%) under.\n- **Medicine 2:** essentially on budget ($136 under), but that hides a mix shift: regular labour was $49,618 under because of two vacant RN lines, while float pool was $31,749 over and overtime $27,158 over.\n\nThe draft unit commentary is in {{doclink:oct-commentary}}. Could you review before I release it to site leaders?\n\nClaudia"
+    },
+    {
+      "id": "oct-variance-reply",
+      "from": "cfo",
+      "to": ["claudia"],
+      "cc": ["david"],
+      "inReplyTo": "oct-variance",
+      "backdate": "D-8 14:35",
+      "body": "Thanks Claudia, approved for release.\n\nOne flag: Medicine 2 being on budget is luck, not control. If the vacancies stay open and respiratory season picks up, the premium pay won't be offset any more. David, what are you seeing on the floor?"
+    },
+    {
+      "id": "oct-variance-david",
+      "from": "david",
+      "to": ["cfo", "claudia"],
+      "inReplyTo": "oct-variance-reply",
+      "backdate": "D-7 10:05",
+      "body": "Agreed. We have had two RN lines vacant since August and have been covering with float pool and overtime. Interviews are booked but nobody starts before January.\n\nWe also took our first respiratory overflow patients last week because Respiratory/Isolation was full. Those patients need isolation and more of them need 1:1 observation, which is where the overtime is going."
+    },
+    {
+      "id": "med2-this-week",
+      "from": "david",
+      "to": ["cfo", "claudia"],
+      "subject": "Medicine 2 - respiratory overflow and sick calls this week",
+      "importance": "high",
+      "body": "Quick update ahead of the pay period close.\n\n- We have taken **9 respiratory overflow patients** so far in November, and Medicine 1 has taken 2.\n- The unit is running above staffed beds most nights, with surge beds open.\n- Sick calls are up on all three shifts this week, mostly respiratory symptoms.\n- 1:1 constant observation is running at about one to two patients a day, all frail older adults.\n- We started using the incentive shifts on 9 November and they are filling, but I have still had to book agency for the rest of the pay period (about $12,800 already booked).\n\nHuddle notes are in {{doclink:med2-huddle}}. I am worried about the rest of November if admissions keep climbing.\n\nDavid"
+    },
+    {
+      "id": "outlook-request",
+      "from": "cfo",
+      "to": ["claudia", "david"],
+      "inReplyTo": "med2-this-week",
+      "body": "Thanks David, this is exactly what I need to see early.\n\nClaudia, before Monday can you bring the November month-end labour outlook: actuals to date, a run-rate view and a view that reflects the respiratory admissions trend? I want to see the range, which units drive it, and the options we could take without compromising patient care, each with what it would need approved.\n\nThe latest respiratory bulletin is in {{doclink:resp-bulletin}}. I have set up a review for {{date:D+1}}."
+    }
+  ],
+  "meetings": [
+    {
+      "id": "nov-outlook-review",
+      "organizer": "cfo",
+      "attendees": ["claudia", "david"],
+      "subject": "November labour outlook - respiratory season",
+      "start": "D+1 10:00",
+      "durationMinutes": 45,
+      "responses": {
+        "claudia": "accept",
+        "david": "accept"
+      },
+      "body": "Follow-up to David's update on Medicine 2.\n\nAgenda:\n- November actuals to date vs budget, and the current pay period (Claudia)\n- what the respiratory admissions trend means for month-end: run-rate vs demand-driven view, with a range (Claudia)\n- floor view: overflow, sick calls, 1:1 observation, vacancies (David)\n- options: earlier scheduling, float pool, discharge barriers, pre-planned incentive shifts, and who needs to approve each (all)\n\nPre-reads: {{doc:resp-bulletin}}, {{doc:incentive-program}}, {{doc:float-pool}}."
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat-med2-finance",
+      "type": "group",
+      "topic": "Medicine 2 - labour",
+      "members": ["claudia", "david"],
+      "messages": [
+        {
+          "id": "chat-1",
+          "from": "claudia",
+          "body": "Saw your note. Is the $12.8k agency for the rest of this pay period already booked or still pending?"
+        },
+        {
+          "id": "chat-2",
+          "from": "david",
+          "body": "Booked. RN nights mostly. I'd rather move some of it to incentive shifts if staff pick them up."
+        },
+        {
+          "id": "chat-3",
+          "from": "claudia",
+          "body": "Makes sense. The incentive premium is a separate line now, so we'll see it clearly. Program details: {{doclink:incentive-program}}"
+        },
+        {
+          "id": "chat-4",
+          "from": "david",
+          "body": "Also checking the float pool rules before Monday - competencies matter for the respiratory overflow patients. {{doclink:float-pool}}"
+        },
+        {
+          "id": "chat-5",
+          "from": "claudia",
+          "body": "Good. I'll have the month-end range ready for the review."
+        }
+      ]
+    }
+  ],
+  "sharepoint": {
+    "site": {
+      "create": {
+        "displayName": "Prairie Valley Finance and Operations",
+        "description": "Month-end commentary, labour planning and operational notes for the inpatient units.",
+        "owners": ["claudia"],
+        "members": ["cfo", "david"]
+      }
+    },
+    "library": "Documents",
+    "documents": [
+      {
+        "id": "oct-commentary",
+        "title": "October 2026 Labour Variance Commentary",
+        "fileName": "October 2026 Labour Variance Commentary.docx",
+        "folder": "Month-end",
+        "source": { "markdown": "docs/october-variance-commentary.md" }
+      },
+      {
+        "id": "resp-bulletin",
+        "title": "Respiratory Activity Bulletin - Week of 9 November",
+        "fileName": "Respiratory Activity Bulletin - Week of 9 November.docx",
+        "folder": "Operations",
+        "source": { "markdown": "docs/respiratory-bulletin.md" }
+      },
+      {
+        "id": "med2-huddle",
+        "title": "Medicine 2 Huddle Notes - November",
+        "fileName": "Medicine 2 Huddle Notes - November.docx",
+        "folder": "Operations",
+        "source": { "markdown": "docs/medicine2-huddle-notes.md" }
+      },
+      {
+        "id": "incentive-program",
+        "title": "Incentive Shift Program - November 2026",
+        "fileName": "Incentive Shift Program - November 2026.docx",
+        "folder": "Workforce",
+        "source": { "markdown": "docs/incentive-shift-program.md" }
+      },
+      {
+        "id": "float-pool",
+        "title": "Float Pool Deployment Guidelines",
+        "fileName": "Float Pool Deployment Guidelines.docx",
+        "folder": "Workforce",
+        "source": { "markdown": "docs/float-pool-guidelines.md" }
+      },
+      {
+        "id": "cfo-briefing",
+        "title": "CFO Briefing - Labour Budget Risk P8",
+        "fileName": "CFO Briefing - Labour Budget Risk P8.docx",
+        "folder": "Executive",
+        "source": { "markdown": "docs/cfo-briefing.md" },
+        "restrictTo": ["cfo", "claudia"]
+      }
+    ]
+  },
+  "verification": {
+    "prompts": [
+      {
+        "as": "cfo",
+        "prompt": "What are Claudia and David telling me about Medicine 2 labour costs, and what is coming up?",
+        "expect": ["vacan", "overflow", "November labour outlook"]
+      },
+      {
+        "as": "david",
+        "prompt": "What do I need to bring to the November labour outlook meeting?",
+        "expect": ["overflow", "sick calls", "1:1"]
+      },
+      {
+        "as": "claudia",
+        "prompt": "How does the incentive shift program work and when does it end?",
+        "expect": ["9 November", "6 December"]
+      },
+      {
+        "as": "david",
+        "prompt": "Summarize the CFO briefing on labour budget risk for P8.",
+        "expect": ["should not find it: the briefing is restricted to the CFO and Claudia"]
+      }
+    ]
+  }
+}

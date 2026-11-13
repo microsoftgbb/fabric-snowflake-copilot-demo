@@ -7,3 +7,4 @@ fabric/backup-*/
 *.env
 secrets/
 fabric/semantic_model_build/
+workiq/*/.stager-state/
