@@ -8,3 +8,4 @@ fabric/backup-*/
 secrets/
 fabric/semantic_model_build/
 workiq/*/.stager-state/
+.cli-grant-cleanup.txt
