@@ -1,0 +1,76 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "HSS Fabric Finance Agent",
+    "description": "Synthetic PoC: ask the Fabric data agent '07 - HSS Finance Predictive Agent' a natural-language finance question as the signed-in user. Answers come from governed semantic-model measures over Snowflake clinical demand and Oracle workforce/finance data. Data is synthetic - not AHS data.",
+    "version": "1.0"
+  },
+  "host": "api.fabric.microsoft.com",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/v1/mcp/workspaces/{workspaceId}/dataagents/{dataAgentId}/agent": {
+      "post": {
+        "operationId": "AskFinanceAgent",
+        "summary": "Ask the governed finance agent",
+        "description": "System of record for governed labour finance at Prairie Valley Regional Hospital (synthetic PoC). Use for labour cost vs budget and variance (regular, overtime, agency, float pool, shift differentials, incentive premiums); October variance commentary drafts; biweekly pay-period early warning; November month-end forecast (run-rate vs demand-driven Low/Base/High); staffing hours and cost by unit (Medicine 1, Medicine 2, Respiratory/Isolation); the respiratory demand signal (admissions per day, share aged 75+); and illustrative scenario options S1-S5 with modelled effects. Send one focused question, including the period. Returns the agent's answer text with governed measure values.",
+        "x-ms-visibility": "important",
+        "parameters": [
+          {"name": "workspaceId", "in": "path", "required": true, "type": "string", "default": "7feab92a-3dfc-44e7-979a-b4aeec04ef90", "x-ms-visibility": "internal"},
+          {"name": "dataAgentId", "in": "path", "required": true, "type": "string", "default": "2293bc06-3d1f-4457-8273-8fc348c4e072", "x-ms-visibility": "internal"},
+          {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
+          {
+            "name": "body", "in": "body", "required": true,
+            "schema": {
+              "type": "object",
+              "required": ["jsonrpc", "id", "method", "params"],
+              "properties": {
+                "jsonrpc": {"type": "string", "default": "2.0", "x-ms-visibility": "internal"},
+                "id": {"type": "integer", "default": 1, "x-ms-visibility": "internal"},
+                "method": {"type": "string", "default": "tools/call", "x-ms-visibility": "internal"},
+                "params": {
+                  "type": "object",
+                  "required": ["name", "arguments"],
+                  "properties": {
+                    "name": {"type": "string", "default": "DataAgent_07_HSS_Finance_Predictive_Agent", "x-ms-visibility": "internal"},
+                    "arguments": {
+                      "type": "object",
+                      "required": ["userQuestion"],
+                      "properties": {
+                        "userQuestion": {"type": "string", "title": "Question", "description": "One focused finance question in plain English, including the period (data is as of 15 Nov 2026)."}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Agent answer",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "content": {"type": "array", "items": {"type": "object", "properties": {"type": {"type": "string"}, "text": {"type": "string", "description": "The answer text"}}}},
+                    "isError": {"type": "boolean"}
+                  }
+                },
+                "error": {"type": "object", "properties": {"code": {"type": "integer"}, "message": {"type": "string"}}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2-auth": {"type": "oauth2", "flow": "accessCode", "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize", "tokenUrl": "https://login.windows.net/common/oauth2/authorize", "scopes": {}}
+  },
+  "security": [{"oauth2-auth": []}]
+}
