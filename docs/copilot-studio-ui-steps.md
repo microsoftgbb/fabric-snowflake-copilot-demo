@@ -41,3 +41,10 @@ OAuth 2.0 using the same Entra apps. Tool `acute-care-clinical-agent` then repla
 - `python snowflake/test_entra_path.py`: Entra → Snowflake path (Analyst + SQL API as the signed-in user).
 - `python fabric/ask_agent.py 2293bc06-3d1f-4457-8273-8fc348c4e072 "<question>"`: Fabric agent.
 - `python fabric/validate_measures.py`: 75 measure checks against independent reference answers.
+
+## M365 Copilot channel: use non-MCP tools
+MCP tools (Work IQ Mail, Teams, Calendar and SharePoint, and the connected Fabric agent) fail in Microsoft 365 Copilot with "Sorry, I wasn't able to respond to that". They work in the test pane and in Teams. For M365 Copilot, swap them for custom connectors:
+- **HSS Fabric Finance Agent** → action *Ask the governed finance agent* (`AskFinanceAgent`). Same Fabric data agent, called as the user. Client app `b2701470-…`.
+- **HSS Microsoft 365 Search** → action *Search Microsoft 365* (`SearchM365`). Graph search over mail, Teams chats, calendar and files, permission-trimmed. Client app `63864a6d-…`.
+- Knowledge: SharePoint site `https://caldova63232896.sharepoint.com/sites/wiqs-prairie-valley-labour-site`.
+Secrets are in Key Vault (`fabric-connector-client-secret`, `m365-search-connector-client-secret`). Each connector's per-connector redirect URI is already registered.
