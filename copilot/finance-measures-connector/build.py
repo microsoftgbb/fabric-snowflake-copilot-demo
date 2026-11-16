@@ -84,7 +84,7 @@ open("script.csx", "w").write(script)
 
 swagger = {
     "swagger": "2.0",
-    "info": {"title": "HSS Governed Finance Views", "version": "1.0",
+    "info": {"title": "HSS Finance Views", "version": "1.0",
              "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."},
     "host": "api.powerbi.com", "basePath": "/", "schemes": ["https"],
     "consumes": ["application/json"], "produces": ["application/json"],
@@ -100,7 +100,7 @@ swagger = {
                 "view": {"type": "string", "title": "View", "enum": list(VIEWS), "description": "october_variance, pay_period, november_forecast, scenarios or demand_signal"}}}}],
         "responses": {"200": {"description": "Rows", "schema": {"type": "object", "properties": {
             "view": {"type": "string"}, "source": {"type": "string"}, "currency": {"type": "string"},
-            "rows": {"type": "array", "items": {"type": "object"}}}}}}}}},
+            "rows": {"type": "string", "description": "JSON array of result rows with exact governed values"}}}}}}}},
     "securityDefinitions": {"oauth2-auth": {"type": "oauth2", "flow": "accessCode", "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize", "tokenUrl": "https://login.windows.net/common/oauth2/authorize", "scopes": {}}},
     "security": [{"oauth2-auth": []}],
 }
