@@ -84,7 +84,7 @@ open("script.csx", "w").write(script)
 
 swagger = {
     "swagger": "2.0",
-    "info": {"title": "HSS Finance Measures", "version": "1.0",
+    "info": {"title": "HSS Governed Finance Views", "version": "1.0",
              "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."},
     "host": "api.powerbi.com", "basePath": "/", "schemes": ["https"],
     "consumes": ["application/json"], "produces": ["application/json"],

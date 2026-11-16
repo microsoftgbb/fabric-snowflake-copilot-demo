@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "HSS Finance Measures",
+    "title": "HSS Governed Finance Views",
     "version": "1.0",
     "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."
   },
