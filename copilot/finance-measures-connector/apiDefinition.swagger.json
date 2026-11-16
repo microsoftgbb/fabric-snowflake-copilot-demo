@@ -21,7 +21,7 @@
       "post": {
         "operationId": "GetFinanceView",
         "summary": "Get a governed finance view",
-        "description": "FAST governed numbers for Prairie Valley Regional Hospital (synthetic). Pick one view: october_variance = October 2026 month-end labour actual vs budget for the hospital total and each unit, with variance by cost line (regular, overtime, float pool, agency) and driver hours (vacancy, float pool, overtime, constant observation, sick calls). pay_period = Current illustrative pay period 8-21 Nov 2026 (as of 15 Nov): budget, actual to date, projected cost, projected variance and %, agency commitments, hospital total and units. november_forecast = November 2026 month-end: budget, actual MTD, simple run-rate forecast and variance %, demand-driven Low/Base/High forecasts and variance %, hospital total and units. scenarios = Illustrative options S1-S5 for the rest of November with assumption, constraints, required approvals and modelled effect vs baseline (hospital). demand_signal = Respiratory demand signal: admissions per day and share aged 75+ for the last 7 days (9-15 Nov) vs the prior 28 days. Percentages are already formatted; report values exactly as returned.",
+        "description": "Fast governed finance numbers (synthetic) from the Fabric semantic model. Choose a view: october_variance, pay_period, november_forecast, scenarios or demand_signal. Report values exactly as returned.",
         "x-ms-visibility": "important",
         "parameters": [
           {
@@ -60,7 +60,7 @@
                     "scenarios",
                     "demand_signal"
                   ],
-                  "description": "october_variance: October 2026 month-end labour actual vs budget for the hospital total and each unit, with variance by cost line (regular, overtime, float pool, agency) and driver hours (vacancy, float pool, overtime, constant observation, sick calls). | pay_period: Current illustrative pay period 8-21 Nov 2026 (as of 15 Nov): budget, actual to date, projected cost, projected variance and %, agency commitments, hospital total and units. | november_forecast: November 2026 month-end: budget, actual MTD, simple run-rate forecast and variance %, demand-driven Low/Base/High forecasts and variance %, hospital total and units. | scenarios: Illustrative options S1-S5 for the rest of November with assumption, constraints, required approvals and modelled effect vs baseline (hospital). | demand_signal: Respiratory demand signal: admissions per day and share aged 75+ for the last 7 days (9-15 Nov) vs the prior 28 days."
+                  "description": "october_variance = Oct actual vs budget, cost lines, driver hours; pay_period = 8-21 Nov projection; november_forecast = run-rate vs demand-driven Low/Base/High; scenarios = options S1-S5; demand_signal = respiratory admissions/day and 75+ share."
                 }
               }
             }

@@ -91,13 +91,13 @@ swagger = {
     "paths": {"/v1.0/myorg/groups/{groupId}/datasets/{datasetId}/executeQueries": {"post": {
         "operationId": "GetFinanceView",
         "summary": "Get a governed finance view",
-        "description": "FAST governed numbers for Prairie Valley Regional Hospital (synthetic). Pick one view: " + " ".join(f"{k} = {v}" for k, v in DESCR.items()) + " Percentages are already formatted; report values exactly as returned.",
+        "description": "Fast governed finance numbers (synthetic) from the Fabric semantic model. Choose a view: october_variance, pay_period, november_forecast, scenarios or demand_signal. Report values exactly as returned.",
         "x-ms-visibility": "important",
         "parameters": [
             {"name": "groupId", "in": "path", "required": True, "type": "string", "default": "7feab92a-3dfc-44e7-979a-b4aeec04ef90", "x-ms-visibility": "internal"},
             {"name": "datasetId", "in": "path", "required": True, "type": "string", "default": "06099ef0-5441-45da-9745-a9607299f7dc", "x-ms-visibility": "internal"},
             {"name": "body", "in": "body", "required": True, "schema": {"type": "object", "required": ["view"], "properties": {
-                "view": {"type": "string", "title": "View", "enum": list(VIEWS), "description": " | ".join(f"{k}: {v}" for k, v in DESCR.items())}}}}],
+                "view": {"type": "string", "title": "View", "enum": list(VIEWS), "description": "october_variance = Oct actual vs budget, cost lines, driver hours; pay_period = 8-21 Nov projection; november_forecast = run-rate vs demand-driven Low/Base/High; scenarios = options S1-S5; demand_signal = respiratory admissions/day and 75+ share."}}}}],
         "responses": {"200": {"description": "Rows", "schema": {"type": "object", "properties": {
             "view": {"type": "string"}, "source": {"type": "string"}, "currency": {"type": "string"},
             "rows": {"type": "array", "items": {"type": "object"}}}}}}}}},
