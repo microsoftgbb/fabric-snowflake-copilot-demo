@@ -74,7 +74,7 @@ script = '''public class Script : ScriptBase
             ["view"] = view,
             ["source"] = "Fabric semantic model governed measures (synthetic demonstration data - not AHS results)",
             ["currency"] = "CAD",
-            ["rows"] = rows
+            ["rows"] = rows.ToString(Newtonsoft.Json.Formatting.None)
         }.ToString());
         return result;
     }
