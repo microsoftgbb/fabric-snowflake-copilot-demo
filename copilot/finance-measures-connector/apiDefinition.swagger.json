@@ -3,7 +3,7 @@
   "info": {
     "title": "HSS Finance Measures",
     "version": "1.0",
-    "description": "Synthetic PoC: fast, fixed governed views over the Fabric semantic model '05 - HSS Shared Services Model' (Power BI executeQueries) as the signed-in user. Returns exact measure values in about 2 seconds."
+    "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."
   },
   "host": "api.powerbi.com",
   "basePath": "/",
@@ -21,7 +21,7 @@
       "post": {
         "operationId": "GetFinanceView",
         "summary": "Get a governed finance view",
-        "description": "Fast governed finance numbers (synthetic) from the Fabric semantic model. Choose a view: october_variance, pay_period, november_forecast, scenarios or demand_signal. Report values exactly as returned.",
+        "description": "Fast governed finance numbers for one view. Report values exactly as returned.",
         "x-ms-visibility": "important",
         "parameters": [
           {
@@ -60,7 +60,7 @@
                     "scenarios",
                     "demand_signal"
                   ],
-                  "description": "october_variance = Oct actual vs budget, cost lines, driver hours; pay_period = 8-21 Nov projection; november_forecast = run-rate vs demand-driven Low/Base/High; scenarios = options S1-S5; demand_signal = respiratory admissions/day and 75+ share."
+                  "description": "october_variance, pay_period, november_forecast, scenarios or demand_signal"
                 }
               }
             }
