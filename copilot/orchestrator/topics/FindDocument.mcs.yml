@@ -1,0 +1,86 @@
+kind: AdaptiveDialog
+modelDescription: "Use for every request about a specific named document (briefing, commentary, notes, bulletin, program, guidelines, policy, report, file): summarize it, open it, or what it says. Checks whether a document with that title exists and is visible to the signed-in user before answering."
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: DocTitle
+    description: "The 2-4 distinctive words of the requested document's title, without dates or periods, e.g. 'CFO briefing', 'huddle notes', 'incentive shift program', 'float pool guidelines', 'variance commentary', 'respiratory bulletin'."
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: InvokeConnectorAction
+      id: searchDocs_fd01
+      connectionReference: hssfin_HSSCFOOrchestrator.shared_new-5fhss-20m365-20context-20search-5f4ff8a717ed4361d3.96fb24a8ec1c4ae1b515fbe80c7c7daa
+      connectionProperties:
+        mode: Invoker
+      operationId: SearchM365
+      input:
+        binding:
+          query: =Topic.DocTitle
+          entityType: driveItem
+          size: 25
+      output:
+        kind: SingleVariableOutputBinding
+        variable: Topic.SearchResult
+
+    - kind: SetVariable
+      id: setMatches_fd02
+      variable: Topic.Matches
+      value: =Filter(Topic.SearchResult.hits As h, CountRows(Filter(Split(Lower(Topic.DocTitle), " ") As w, Len(w.Value) > 2 && !(w.Value in Lower(h.title)))) = 0)
+
+    - kind: ConditionGroup
+      id: found_fd03
+      conditions:
+        - id: notFound_fd04
+          condition: =CountRows(Topic.Matches) = 0
+          actions:
+            - kind: SendActivity
+              id: sendNotFound_fd05
+              activity: "I couldn't find a document matching \"{Topic.DocTitle}\" that you have access to. It may not exist, or it may be restricted to other people. If you need it, ask the document owner for access."
+
+            - kind: EndDialog
+              id: end_fd06
+
+      elseActions:
+        - kind: SetVariable
+          id: setTitle_fd07
+          variable: Topic.FoundTitle
+          value: =First(Topic.Matches).title
+
+        - kind: SearchAndSummarizeContent
+          id: summarize_fd08
+          autoSend: false
+          variable: Topic.Answer
+          userInput: ="Summarize the document titled " & Topic.FoundTitle
+          additionalInstructions: "Use only content from the document titled {Topic.FoundTitle}. If that document is not among the results, reply only: I couldn't retrieve that document's content."
+          fileSearchDataSource:
+            searchFilesMode:
+              kind: DoNotSearchFiles
+          knowledgeSources:
+            kind: SearchSpecificKnowledgeSources
+            knowledgeSources:
+              - hssfin_HSSCFOOrchestrator.topic.wiqsprairievalleylaboursite_OoNATsXsUQ60nnJPHQ9ce
+          applyModelKnowledgeSetting: false
+          responseCaptureType: FullResponse
+
+        - kind: SendActivity
+          id: sendFound_fd09
+          activity: |-
+            **{Topic.FoundTitle}** (Source: SharePoint document - context, not governed data)
+
+            {If(IsBlank(Topic.Answer), "I found the document but couldn't retrieve its content.", Topic.Answer.Text.MarkdownContent)}
+
+            [Open the document]({First(Topic.Matches).link})
+
+        - kind: EndDialog
+          id: end_fd10
+
+inputType:
+  properties:
+    DocTitle:
+      displayName: DocTitle
+      description: "The 2-4 distinctive words of the requested document's title, without dates or periods, e.g. 'CFO briefing', 'huddle notes', 'incentive shift program', 'float pool guidelines', 'variance commentary', 'respiratory bulletin'."
+      type: String

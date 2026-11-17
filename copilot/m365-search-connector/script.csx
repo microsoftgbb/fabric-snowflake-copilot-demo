@@ -44,7 +44,9 @@ public class Script : ScriptBase
                 hits.Add(new JObject
                 {
                     ["title"] = title,
-                    ["summary"] = Regex.Replace((string)hit["summary"] ?? (string)r["bodyPreview"] ?? "", "<[^>]+>", ""),
+                    ["summary"] = entityType == "message"
+                        ? "Sender's own words (start of the message, quoted earlier messages excluded): " + Regex.Split((string)r["bodyPreview"] ?? "", "(From:|-----Original|On .{5,60} wrote:|________________)")[0].Trim()
+                        : Regex.Replace((string)hit["summary"] ?? (string)r["bodyPreview"] ?? "", "<[^>]+>", ""),
                     ["from"] = from,
                     ["date"] = date,
                     ["link"] = (string)r["webLink"] ?? (string)r["webUrl"] ?? "",

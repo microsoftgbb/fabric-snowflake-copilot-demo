@@ -1,15 +1,21 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "HSS Microsoft 365 Search",
+    "title": "HSS M365 Context Search",
     "description": "Synthetic PoC: search the signed-in user's Microsoft 365 email, Teams chats and channel messages, calendar events and SharePoint/OneDrive files through Microsoft Graph search. Results are permission-trimmed to what the user can already see.",
     "version": "1.0"
   },
   "host": "graph.microsoft.com",
   "basePath": "/",
-  "schemes": ["https"],
-  "consumes": ["application/json"],
-  "produces": ["application/json"],
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
   "paths": {
     "/v1.0/search/query": {
       "post": {
@@ -19,14 +25,39 @@
         "x-ms-visibility": "important",
         "parameters": [
           {
-            "name": "body", "in": "body", "required": true,
+            "name": "body",
+            "in": "body",
+            "required": true,
             "schema": {
               "type": "object",
-              "required": ["query", "entityType"],
+              "required": [
+                "query",
+                "entityType"
+              ],
               "properties": {
-                "query": {"type": "string", "title": "Keywords", "description": "Search keywords, e.g. 'Medicine 2 overflow'."},
-                "entityType": {"type": "string", "title": "Content type", "enum": ["message", "chatMessage", "event", "driveItem"], "default": "message", "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files."},
-                "size": {"type": "integer", "title": "Max results", "default": 8, "description": "Number of hits to return (1-25)."}
+                "query": {
+                  "type": "string",
+                  "title": "Keywords",
+                  "description": "Search keywords, e.g. 'Medicine 2 overflow'."
+                },
+                "entityType": {
+                  "type": "string",
+                  "title": "Content type",
+                  "enum": [
+                    "message",
+                    "chatMessage",
+                    "event",
+                    "driveItem"
+                  ],
+                  "default": "message",
+                  "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files."
+                },
+                "size": {
+                  "type": "integer",
+                  "title": "Max results",
+                  "default": 8,
+                  "description": "Number of hits to return (1-25)."
+                }
               }
             }
           }
@@ -37,10 +68,35 @@
             "schema": {
               "type": "object",
               "properties": {
-                "total": {"type": "integer"},
-                "hits": {"type": "array", "items": {"type": "object", "properties": {
-                  "title": {"type": "string"}, "summary": {"type": "string"}, "from": {"type": "string"},
-                  "date": {"type": "string"}, "link": {"type": "string"}, "type": {"type": "string"}}}}
+                "total": {
+                  "type": "integer"
+                },
+                "hits": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string"
+                      },
+                      "link": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -49,7 +105,17 @@
     }
   },
   "securityDefinitions": {
-    "oauth2-auth": {"type": "oauth2", "flow": "accessCode", "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize", "tokenUrl": "https://login.windows.net/common/oauth2/authorize", "scopes": {}}
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "tokenUrl": "https://login.windows.net/common/oauth2/authorize",
+      "scopes": {}
+    }
   },
-  "security": [{"oauth2-auth": []}]
+  "security": [
+    {
+      "oauth2-auth": []
+    }
+  ]
 }
