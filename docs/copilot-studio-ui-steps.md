@@ -48,3 +48,10 @@ MCP tools (Work IQ Mail, Teams, Calendar and SharePoint, and the connected Fabri
 - **HSS Microsoft 365 Search** → action *Search Microsoft 365* (`SearchM365`). Graph search over mail, Teams chats, calendar and files, permission-trimmed. Client app `63864a6d-…`.
 - Knowledge: SharePoint site `https://caldova63232896.sharepoint.com/sites/wiqs-prairie-valley-labour-site`.
 Secrets are in Key Vault (`fabric-connector-client-secret`, `m365-search-connector-client-secret`). Each connector's per-connector redirect URI is already registered.
+
+## Access model (who can use the agent)
+- Entra security group **HSS CFO Demo Users** (`7c793464-7f36-4a98-bdb9-3cad53b8abe2`) contains the CFO, Claudia and David. To give someone access, add them to this group.
+- The group grants Fabric workspace Viewer and semantic-model Build. A Dataverse Entra-group team (Basic User) gives read access to the Microsoft 365 Search connector and its connection reference.
+- **HSS Finance Views** and the two **Snowflake** tools use **maker credentials** (the admin's connections), so users get no prompts. The data is synthetic and shared.
+- **HSS Microsoft 365 Search** uses **end-user credentials**: each user connects once (Allow → Connect), so mail and Teams results are their own.
+- Share the agent with the group in Copilot Studio (**Share** → add *HSS CFO Demo Users*).
