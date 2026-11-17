@@ -8,11 +8,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 import test_orchestrator as t
 
 persona = sys.argv[1]
-QUESTIONS = [
+QUESTIONS = [q for q in [
     ("finance", "What was the hospital total labour variance in October 2026?"),
     ("snowflake", "How many respiratory admissions per day did we have 9-15 November 2026?"),
     ("trimming", "Summarize the CFO briefing on labour budget risk for P8."),
-]
+    ("mail", "What are Claudia and David telling me about Medicine 2?"),
+] if len(sys.argv) < 3 or q[0] in sys.argv[2].split(",")]
 
 
 def token():
@@ -49,7 +50,9 @@ for label, q in QUESTIONS:
             if t.allow_action(a):
                 allow = t.allow_action(a); consent.append(s.split('"altText": "')[1].split('"')[0] if '"altText": "' in s else "card")
             elif "Connect your account" in s:
-                url = s.split('"url": "')[1].split('"')[0] if '"url": "' in s else ""
+                import re
+                m = re.search(r'"url": "(https://copilotstudio[^"]+)"', s)
+                url = m.group(1) if m else ""
                 consent.append("NEEDS CONNECT: " + url)
             if a.get("type") == "message" and a.get("text"):
                 answer = a["text"]
