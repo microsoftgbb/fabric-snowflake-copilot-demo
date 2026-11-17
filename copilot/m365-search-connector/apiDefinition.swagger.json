@@ -47,16 +47,22 @@
                     "message",
                     "chatMessage",
                     "event",
-                    "driveItem"
+                    "driveItem",
+                    "siteFiles"
                   ],
                   "default": "message",
-                  "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files."
+                  "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files. siteFiles = list the files in the SharePoint site given by siteUrl that the user can open (permission check)."
                 },
                 "size": {
                   "type": "integer",
                   "title": "Max results",
                   "default": 8,
                   "description": "Number of hits to return (1-25)."
+                },
+                "siteUrl": {
+                  "type": "string",
+                  "title": "Site URL",
+                  "description": "Only for entityType siteFiles: the SharePoint site URL."
                 }
               }
             }

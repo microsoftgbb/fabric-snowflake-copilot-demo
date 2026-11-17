@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Use for every request about a specific named document (briefing, commentary, notes, bulletin, program, guidelines, policy, report, file): summarize it, open it, or what it says. Checks whether a document with that title exists and is visible to the signed-in user before answering."
+modelDescription: "Use for every request about a specific named document (briefing, commentary, notes, bulletin, program, guidelines, policy, report, file): summarize it, open it, or what it says. Checks, using the signed-in user's own SharePoint permissions, whether a document with that title exists and can be opened by them before answering."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: DocTitle
@@ -19,9 +19,8 @@ beginDialog:
       operationId: SearchM365
       input:
         binding:
-          query: =Topic.DocTitle
-          entityType: driveItem
-          size: 25
+          query: https://caldova63232896.sharepoint.com/sites/wiqs-prairie-valley-labour-site
+          entityType: siteFiles
       output:
         kind: SingleVariableOutputBinding
         variable: Topic.SearchResult

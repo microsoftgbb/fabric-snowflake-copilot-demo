@@ -33,11 +33,12 @@ def main(api_name, folder, secret_name):
     p["backendService"] = {"serviceUrl": urllib.parse.urlunparse((swagger["schemes"][0], swagger["host"], swagger.get("basePath", ""), "", "", ""))}
     p["environment"] = {"name": ENV}
     p["description"] = swagger["info"]["description"]
-    r = requests.post(f"{BASE}/objectIds/validateApiSwagger", params={"api-version": "2016-11-01"}, headers=h, json=swagger)
+    oid = az("ad", "signed-in-user", "show", "--query", "id", "-o", "tsv")
+    r = requests.post(f"{BASE}/objectIds/{oid}/validateApiSwagger", params={"api-version": "2016-11-01"}, headers=h, json=swagger)
     print("validate", r.status_code, r.text[:300] if r.status_code >= 300 else "")
     script = os.path.join(folder, "script.csx")
     if os.path.exists(script):
-        r = requests.post(f"{BASE}/objectIds/generateResourceStorage", params={"api-version": "2016-11-01"}, headers=h,
+        r = requests.post(f"{BASE}/objectIds/{oid}/generateResourceStorage", params={"api-version": "2016-11-01"}, headers=h,
                           json={"environment": {"name": ENV}})
         r.raise_for_status()
         sas = r.json()["sharedAccessSignature"]
@@ -46,7 +47,7 @@ def main(api_name, folder, secret_name):
         up = requests.put(blob, data=open(script, "rb").read(), headers={"x-ms-blob-type": "BlockBlob", "Content-Type": "text/plain"})
         print("script upload", up.status_code)
         up.raise_for_status()
-        p["scriptDefinitionUrl"] = urllib.parse.urlunparse((u.scheme, u.netloc, u.path.rstrip("/") + "/script.csx", "", "", ""))
+        p["scriptDefinitionUrl"] = blob
     r = requests.patch(f"{BASE}/apis/{api_name}", params=Q, headers=h, json=props_doc)
     print("patch", r.status_code, r.text[:500] if r.status_code >= 300 else "")
     r.raise_for_status()
