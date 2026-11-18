@@ -8,6 +8,10 @@ public class Script : ScriptBase
         {
             return await SiteFiles((string)input["siteUrl"] ?? (string)input["query"] ?? "", "").ConfigureAwait(false);
         }
+        if (entityType == "docText")
+        {
+            return await DocText((string)input["query"] ?? "").ConfigureAwait(false);
+        }
         var size = Math.Max(1, Math.Min(25, (int?)input["size"] ?? 8));
         var request = new JObject
         {
@@ -113,5 +117,88 @@ public class Script : ScriptBase
         var result = new HttpResponseMessage(HttpStatusCode.OK);
         result.Content = CreateJsonContent(new JObject { ["total"] = hits.Count, ["hits"] = hits }.ToString());
         return result;
+    }
+
+    // Reads a .docx as the signed-in user: the file is located by listing the site with their permissions, so a file they can't open is never read.
+    private async Task<HttpResponseMessage> DocText(string link)
+    {
+        var hits = new JArray();
+        var u = new Uri(link);
+        var segments = u.AbsolutePath.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+        var siteUrl = segments.Length >= 2 ? u.Scheme + "://" + u.Host + "/" + segments[0] + "/" + segments[1] : "";
+        var site = siteUrl == "" ? null : await GraphGet("https://graph.microsoft.com/v1.0/sites/" + u.Host + ":/" + segments[0] + "/" + segments[1]).ConfigureAwait(false);
+        JToken match = null;
+        if (site != null)
+        {
+            var queue = new Queue<string>();
+            queue.Enqueue("https://graph.microsoft.com/v1.0/sites/" + (string)site["id"] + "/drive/root/children?$select=id,name,webUrl,lastModifiedDateTime,folder,file&$top=200");
+            var pages = 0;
+            while (queue.Count > 0 && pages < 15 && match == null)
+            {
+                pages++;
+                var page = await GraphGet(queue.Dequeue()).ConfigureAwait(false);
+                if (page == null) { continue; }
+                foreach (var item in page["value"] ?? new JArray())
+                {
+                    if (item["folder"] != null)
+                    {
+                        queue.Enqueue("https://graph.microsoft.com/v1.0/sites/" + (string)site["id"] + "/drive/items/" + (string)item["id"] + "/children?$select=id,name,webUrl,lastModifiedDateTime,folder,file&$top=200");
+                    }
+                    else if (string.Equals((string)item["webUrl"], link, StringComparison.OrdinalIgnoreCase))
+                    {
+                        match = item;
+                        break;
+                    }
+                }
+            }
+        }
+        var name = match == null ? "" : (string)match["name"] ?? "";
+        if (match != null && name.EndsWith(".docx", StringComparison.OrdinalIgnoreCase))
+        {
+            var meta = await GraphGet("https://graph.microsoft.com/v1.0/sites/" + (string)site["id"] + "/drive/items/" + (string)match["id"] + "").ConfigureAwait(false);
+            var download = meta == null ? null : (string)meta["@microsoft.graph.downloadUrl"];
+            if (download != null)
+            {
+                var resp = await this.Context.SendAsync(new HttpRequestMessage(HttpMethod.Get, download), this.CancellationToken).ConfigureAwait(false);
+                if (resp.IsSuccessStatusCode)
+                {
+                    var text = DocxText(await resp.Content.ReadAsByteArrayAsync().ConfigureAwait(false));
+                    hits.Add(new JObject { ["title"] = name, ["summary"] = text.Length > 15000 ? text.Substring(0, 15000) : text, ["from"] = "", ["date"] = (string)match["lastModifiedDateTime"], ["link"] = link, ["type"] = "docText" });
+                }
+            }
+        }
+        var result = new HttpResponseMessage(HttpStatusCode.OK);
+        result.Content = CreateJsonContent(new JObject { ["total"] = hits.Count, ["hits"] = hits }.ToString());
+        return result;
+    }
+
+    private static string DocxText(byte[] bytes)
+    {
+        XNamespace w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        using (var zip = new System.IO.Compression.ZipArchive(new MemoryStream(bytes), System.IO.Compression.ZipArchiveMode.Read))
+        {
+            var entry = zip.GetEntry("word/document.xml");
+            if (entry == null) { return ""; }
+            XDocument doc;
+            using (var s = entry.Open()) { doc = XDocument.Load(s); }
+            var lines = new List<string>();
+            var body = doc.Root.Element(w + "body");
+            foreach (var block in body.Elements())
+            {
+                if (block.Name == w + "p")
+                {
+                    var t = string.Concat(block.Descendants(w + "t").Select(x => x.Value)).Trim();
+                    if (t.Length > 0) { lines.Add(t); }
+                }
+                else if (block.Name == w + "tbl")
+                {
+                    foreach (var row in block.Elements(w + "tr"))
+                    {
+                        lines.Add(string.Join(" | ", row.Elements(w + "tc").Select(c => string.Join(" ", c.Descendants(w + "p").Select(p => string.Concat(p.Descendants(w + "t").Select(x => x.Value)).Trim())).Trim())));
+                    }
+                }
+            }
+            return string.Join("\n", lines);
+        }
     }
 }

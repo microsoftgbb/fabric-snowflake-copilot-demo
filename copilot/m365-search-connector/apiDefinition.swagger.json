@@ -48,10 +48,11 @@
                     "chatMessage",
                     "event",
                     "driveItem",
-                    "siteFiles"
+                    "siteFiles",
+                    "docText"
                   ],
                   "default": "message",
-                  "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files. siteFiles = list the files in the SharePoint site given by siteUrl that the user can open (permission check)."
+                  "description": "message = email, chatMessage = Teams chats and channel posts, event = calendar meetings, driveItem = SharePoint/OneDrive files. siteFiles = list the files in the SharePoint site given by siteUrl that the user can open (permission check). docText = read the text of the document whose link is given in query, as the signed-in user."
                 },
                 "size": {
                   "type": "integer",

@@ -1,5 +1,5 @@
 kind: AdaptiveDialog
-modelDescription: "Use for every request about a specific named document (briefing, commentary, notes, bulletin, program, guidelines, policy, report, file): summarize it, open it, or what it says. Checks, using the signed-in user's own SharePoint permissions, whether a document with that title exists and can be opened by them before answering."
+modelDescription: "Use for every request about a specific named document (briefing, commentary, notes, bulletin, program, guidelines, policy, report, file): summarize it, open it, or what it says. Finds the document by title among the files the signed-in user can open in the Prairie Valley Finance and Operations site, and returns its text and link, read with the user's own SharePoint permissions."
 inputs:
   - kind: AutomaticTaskInput
     propertyName: DocTitle
@@ -36,9 +36,10 @@ beginDialog:
         - id: notFound_fd04
           condition: =CountRows(Topic.Matches) = 0
           actions:
-            - kind: SendActivity
-              id: sendNotFound_fd05
-              activity: "I couldn't find a document matching \"{Topic.DocTitle}\" that you have access to. It may not exist, or it may be restricted to other people. If you need it, ask the document owner for access."
+            - kind: SetVariable
+              id: setStatusNF_fd05
+              variable: Topic.Status
+              value: ="not_found"
 
             - kind: EndDialog
               id: end_fd06
@@ -46,33 +47,37 @@ beginDialog:
       elseActions:
         - kind: SetVariable
           id: setTitle_fd07
-          variable: Topic.FoundTitle
+          variable: Topic.DocumentTitle
           value: =First(Topic.Matches).title
 
-        - kind: SearchAndSummarizeContent
-          id: summarize_fd08
-          autoSend: false
-          variable: Topic.Answer
-          userInput: ="Summarize the document titled " & Topic.FoundTitle
-          additionalInstructions: "Use only content from the document titled {Topic.FoundTitle}. If that document is not among the results, reply only: I couldn't retrieve that document's content."
-          fileSearchDataSource:
-            searchFilesMode:
-              kind: DoNotSearchFiles
-          knowledgeSources:
-            kind: SearchSpecificKnowledgeSources
-            knowledgeSources:
-              - hssfin_HSSCFOOrchestrator.topic.wiqsprairievalleylaboursite_OoNATsXsUQ60nnJPHQ9ce
-          applyModelKnowledgeSetting: false
-          responseCaptureType: FullResponse
+        - kind: SetVariable
+          id: setLink_fd11
+          variable: Topic.DocumentLink
+          value: =First(Topic.Matches).link
 
-        - kind: SendActivity
-          id: sendFound_fd09
-          activity: |-
-            **{Topic.FoundTitle}** (Source: SharePoint document - context, not governed data)
+        - kind: InvokeConnectorAction
+          id: readDoc_fd08
+          connectionReference: hssfin_HSSCFOOrchestrator.shared_new-5fhss-20m365-20context-20search-5f4ff8a717ed4361d3.96fb24a8ec1c4ae1b515fbe80c7c7daa
+          connectionProperties:
+            mode: Invoker
+          operationId: SearchM365
+          input:
+            binding:
+              query: =Topic.DocumentLink
+              entityType: docText
+          output:
+            kind: SingleVariableOutputBinding
+            variable: Topic.DocResult
 
-            {If(IsBlank(Topic.Answer), "I found the document but couldn't retrieve its content.", Topic.Answer.Text.MarkdownContent)}
+        - kind: SetVariable
+          id: setText_fd09
+          variable: Topic.DocumentText
+          value: =If(CountRows(Topic.DocResult.hits) = 0, "", First(Topic.DocResult.hits).summary)
 
-            [Open the document]({First(Topic.Matches).link})
+        - kind: SetVariable
+          id: setStatus_fd12
+          variable: Topic.Status
+          value: =If(IsBlank(Topic.DocumentText), "unreadable", "found")
 
         - kind: EndDialog
           id: end_fd10
@@ -82,4 +87,26 @@ inputType:
     DocTitle:
       displayName: DocTitle
       description: "The 2-4 distinctive words of the requested document's title, without dates or periods, e.g. 'CFO briefing', 'huddle notes', 'incentive shift program', 'float pool guidelines', 'variance commentary', 'respiratory bulletin'."
+      type: String
+
+outputType:
+  properties:
+    Status:
+      displayName: Status
+      description: "found = the person can open the document and DocumentText holds its text; not_found = no document with that title exists that this person can open; unreadable = found but its text could not be read."
+      type: String
+
+    DocumentTitle:
+      displayName: DocumentTitle
+      description: The file name of the document found.
+      type: String
+
+    DocumentText:
+      displayName: DocumentText
+      description: The full text of the document, read with the person's own permissions. Summarise only from this text.
+      type: String
+
+    DocumentLink:
+      displayName: DocumentLink
+      description: Link to open the document.
       type: String

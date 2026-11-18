@@ -1,0 +1,18 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnGeneratedResponse
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: leak_sl01
+      conditions:
+        - id: isLeak_sl02
+          condition: =IsMatch(Lower(System.Response.FormattedText), "explanation_of_tool_call")
+          actions:
+            - kind: SetVariable
+              id: suppress_sl03
+              variable: System.ContinueResponse
+              value: false
+
+inputType: {}
+outputType: {}
