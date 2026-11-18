@@ -2,9 +2,6 @@
 
 [![Heath Services solution: governed finance, clinical demand and Microsoft 365 context in Copilot](solution.png)](solution.png)
 
-[Full-size solution](solution.png) · [Vector](solution.svg) ·
-[Editable source](solution.excalidraw)
-
 A fictional hospital CFO asks: **“What emerging clinical demand is likely to put
 us over our staffing budget this month, and what can we do about it?”**
 
