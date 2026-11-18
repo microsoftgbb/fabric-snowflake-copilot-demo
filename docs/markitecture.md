@@ -5,6 +5,13 @@ demo, not a production reference architecture or a claim of validated savings.
 SVGs scale without losing quality; the accompanying Excalidraw files are editable
 in [Microsoft Excalidraw](https://aka.ms/excalidraw).
 
+## The complete solution
+
+[![Heath Services solution overview](../solution.png)](../solution.png)
+
+[Full-size PNG](../solution.png) | [SVG](../solution.svg) |
+[Editable source](../solution.excalidraw)
+
 ## The business story
 
 ![From hindsight to earlier action](architecture/executive-story.svg)
@@ -33,3 +40,5 @@ The platform view is logical: clinical files in OneLake also feed Fabric through
 shortcuts, while derived Gold tables are materialized. Finance and clinical
 connections are shared; this demo does not implement per-user finance RLS.
 For implementation detail, see [the technical diagrams](architecture.md).
+All views use the same visual language as the solution overview.
+[Icon sources and usage](architecture/icons/NOTICE.md).

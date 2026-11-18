@@ -1,5 +1,10 @@
 # Heath Services: predictive finance with Fabric, Snowflake and Microsoft 365 Copilot
 
+[![Heath Services solution: governed finance, clinical demand and Microsoft 365 context in Copilot](solution.png)](solution.png)
+
+[Full-size solution](solution.png) · [Vector](solution.svg) ·
+[Editable source](solution.excalidraw)
+
 A fictional hospital CFO asks: **“What emerging clinical demand is likely to put
 us over our staffing budget this month, and what can we do about it?”**
 
@@ -7,8 +12,6 @@ us over our staffing budget this month, and what can we do about it?”**
 Observed data ends **15 November 2026**; later values are illustrative forecasts.
 
 ## Architecture
-
-![Current architecture](docs/architecture/current-architecture.svg)
 
 - [Technical architecture and document-access flow](docs/architecture.md)
 - [Executive markitectures](docs/markitecture.md) (editable diagram sources included)

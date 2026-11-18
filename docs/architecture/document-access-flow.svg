@@ -1,52 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title description">
-<title id="title">Named-document request | per-user access flow</title>
-<desc id="description">Synthetic demo | Implemented by FindDocument.mcs.yml and the M365 Context Search connector</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
-<rect width="1440" height="1100" fill="#ffffff"/>
-<text x="40" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#000000">Named-document request | per-user access flow</text>
-<text x="40" y="93.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Synthetic demo | Implemented by FindDocument.mcs.yml and the M365 Context Search connector</text>
-<polyline points="440,220 520,220" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="920,220 1000,220" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="1200,290 1200,420" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="1220" y="356.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">no match</text>
-<polyline points="1000,250 960,250 960,365 720,365 720,420" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="750" y="341.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">match</text>
-<polyline points="520,490 440,490" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<polyline points="720,560 720,730" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="740" y="641.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">empty text</text>
-<rect x="40" y="150" width="400" height="140" rx="14" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
-<text x="60" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">User names a document</text>
-<text x="60" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Example: &quot;CFO briefing&quot;</text>
-<text x="60" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Route to Find a document</text>
-<rect x="520" y="150" width="400" height="140" rx="14" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
-<text x="540" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">SearchM365: siteFiles</text>
-<text x="540" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">List the configured site files</text>
-<text x="540" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Use the requesting user&#x27;s token</text>
-<rect x="1000" y="150" width="400" height="140" rx="14" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
-<text x="1020" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Match the requested title</text>
-<text x="1020" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">All title keywords must match</text>
-<text x="1020" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Choose first matching file</text>
-<rect x="1000" y="420" width="400" height="140" rx="14" fill="#FFF4CE" stroke="#F7630C" stroke-width="2"/>
-<text x="1020" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">No matching accessible file</text>
-<text x="1020" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Status: not_found</text>
-<text x="1020" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">May be absent OR restricted</text>
-<rect x="520" y="420" width="400" height="140" rx="14" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
-<text x="540" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">SearchM365: docText</text>
-<text x="540" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Read the matched file&#x27;s link</text>
-<text x="540" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Use the same user&#x27;s permissions</text>
-<rect x="40" y="420" width="400" height="140" rx="14" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
-<text x="60" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Text returned: found</text>
-<text x="60" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Summarize only DocumentText</text>
-<text x="60" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Actual title + SharePoint link</text>
-<rect x="520" y="730" width="400" height="140" rx="14" fill="#FFF4CE" stroke="#F7630C" stroke-width="2"/>
-<text x="540" y="768.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">No readable text: unreadable</text>
-<text x="540" y="796.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Say the file could not be read</text>
-<text x="540" y="824.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Return its actual link</text>
-<text x="40" y="638.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Success: label the document as</text>
-<text x="40" y="663.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">context, not governed data.</text>
-<text x="1000" y="638.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Not found: do not infer whether</text>
-<text x="1000" y="663.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">the document exists elsewhere.</text>
-<text x="40" y="948.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Document questions do not call Finance Views and never substitute another document.</text>
-<text x="40" y="973.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Microsoft Graph enforces access; agent instructions govern the wording, not authorization.</text>
-<text x="40" y="1028.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Tested outcome: Claudia can read the restricted CFO briefing; David receives not_found.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title description">
+<title id="title">Heath Services | Permission-aware document retrieval</title><desc id="description">FindDocument lists and reads through the user&#x27;s own Graph connection and returns explicit outcomes.</desc>
+<defs><filter id="shadow" x="-15%" y="-15%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#213552" flood-opacity=".09"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1800" height="1100" fill="#ffffff"/>
+<polyline points="48,38 48,140" fill="none" stroke="#0067C0" stroke-opacity=".7" stroke-width="1.5"/>
+<text x="70" y="46.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" font-weight="650" letter-spacing="2.5">HEATH SERVICES / DOCUMENT ACCESS</text>
+<text x="68" y="100.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="36" fill="#000000" font-weight="650">Find the right document. As the right person.</text>
+<text x="70" y="134.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Named-document questions use Graph permissions, never a substitute finance answer.</text>
+<rect x="1410" y="35" width="340" height="42" rx="21" fill="#EFF6FF" stroke="#0067C0" stroke-opacity=".22"/>
+<text x="1435" y="61.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" font-weight="650">SYNTHETIC PROOF OF CONCEPT</text>
+<polyline points="48,160 1752,160" fill="none" stroke="#64748B" stroke-opacity=".7" stroke-width="1.5"/>
+<rect x="48" y="230" width="1704" height="290" rx="24" fill="none" stroke="#DFE6EF" stroke-opacity="1"/>
+<polyline points="51,254 51,496" fill="none" stroke="#6842C2" stroke-opacity=".7" stroke-width="1.5"/>
+<text x="74" y="261.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" font-weight="650" letter-spacing="2.5">01 / LOCATE AN ACCESSIBLE FILE</text>
+<rect x="48" y="565" width="1704" height="300" rx="24" fill="none" stroke="#DFE6EF" stroke-opacity="1"/>
+<polyline points="51,589 51,841" fill="none" stroke="#0067C0" stroke-opacity=".7" stroke-width="1.5"/>
+<text x="74" y="596.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" font-weight="650" letter-spacing="2.5">02 / READ AND RETURN AN EXPLICIT OUTCOME</text>
+<polyline points="565,387 624,387" fill="none" stroke="#6842C2" stroke-opacity=".7" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="1135,387 1194,387" fill="none" stroke="#6842C2" stroke-opacity=".7" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="1450,493 1450,550 60,550 60,610 325,610 325,630" fill="none" stroke="#6842C2" stroke-opacity=".7" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="680" y="541.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" fill="#000000" opacity=".64">Matching file -&gt; read its link with the same user&#x27;s permissions</text>
+<polyline points="565,740 624,740" fill="none" stroke="#0067C0" stroke-opacity=".7" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="1705,387 1738,387 1738,715 1705,715" fill="none" stroke="#6842C2" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+<text x="1625" y="590.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" opacity=".64">no match</text>
+<polyline points="325,823 325,850 1450,850 1450,823" fill="none" stroke="#0067C0" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+<text x="760" y="844.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" fill="#000000" opacity=".64">empty text</text>
+<rect x="75" y="300" width="490" height="193" rx="18" fill="#F6F8FB" stroke="#64748B" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-24-e24671f6-f501-4952-a2db-8b0b1d329c17" width="42" height="42" viewBox="0 0 18 18" x="97" y="322"><defs><linearGradient id="icon-24-be92901b-ec33-4c65-adf1-9b0eed06d677" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="icon-24-b46fc246-25d8-4398-8779-1042e8cacae7" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><title>Icon-identity-230</title><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#icon-24-be92901b-ec33-4c65-adf1-9b0eed06d677)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#icon-24-b46fc246-25d8-4398-8779-1042e8cacae7)" /></svg>
+<text x="155" y="340.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">Name the document</text>
+<text x="99" y="398.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Example: &quot;CFO briefing&quot;.</text>
+<text x="99" y="423.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Route to FindDocument.</text>
+<text x="99" y="448.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Do not call Finance Views.</text>
+<rect x="630" y="300" width="505" height="193" rx="18" fill="#F5F1FC" stroke="#6842C2" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 18 18" x="652" y="322"><defs><radialGradient id="icon-28-ea8ddd8a-48ba-441c-8311-10e5bddbfbfb" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse"><stop offset="0.225" stop-color="#32d4f5" /><stop offset="0.59" stop-color="#32d2f2" /><stop offset="0.825" stop-color="#32caea" /><stop offset="1" stop-color="#32bedd" /></radialGradient></defs><title>MsPortalFx.base.images-56</title><g id="icon-28-e958cf41-a31a-426c-90ab-58b20591ece8"><g><rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3" /><circle cx="10.629" cy="7.175" r="6.675" fill="url(#icon-28-ea8ddd8a-48ba-441c-8311-10e5bddbfbfb)" /><circle cx="10.615" cy="7.056" r="5.243" fill="#fff" /><path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff" /></g></g></svg>
+<text x="710" y="340.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">List as the requesting user</text>
+<text x="654" y="398.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">SearchM365: siteFiles.</text>
+<text x="654" y="423.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Graph lists accessible files.</text>
+<text x="654" y="448.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">One-time connection consent.</text>
+<rect x="1200" y="300" width="505" height="193" rx="18" fill="#F5F1FC" stroke="#6842C2" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-32-e50dc341-b883-4e55-8651-97cc0be130ad" width="42" height="42" viewBox="0 0 18 18" x="1222" y="322"><defs><linearGradient id="icon-32-a2eeded5-bd74-4136-ade6-a04d837899ca" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.064" stop-color="#0a7cd7" /><stop offset="0.338" stop-color="#2e8ce1" /><stop offset="0.594" stop-color="#4897e9" /><stop offset="0.822" stop-color="#589eed" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#icon-32-a2eeded5-bd74-4136-ade6-a04d837899ca)" /></svg>
+<text x="1280" y="340.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">Match the requested title</text>
+<text x="1224" y="398.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">All significant words must match.</text>
+<text x="1224" y="423.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">First matching file is selected.</text>
+<text x="1224" y="448.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">No match -&gt; not_found.</text>
+<rect x="75" y="630" width="490" height="193" rx="18" fill="#EFF6FF" stroke="#0067C0" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 18 18" x="97" y="652"><defs><radialGradient id="icon-36-ea8ddd8a-48ba-441c-8311-10e5bddbfbfb" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse"><stop offset="0.225" stop-color="#32d4f5" /><stop offset="0.59" stop-color="#32d2f2" /><stop offset="0.825" stop-color="#32caea" /><stop offset="1" stop-color="#32bedd" /></radialGradient></defs><title>MsPortalFx.base.images-56</title><g id="icon-36-e958cf41-a31a-426c-90ab-58b20591ece8"><g><rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3" /><circle cx="10.629" cy="7.175" r="6.675" fill="url(#icon-36-ea8ddd8a-48ba-441c-8311-10e5bddbfbfb)" /><circle cx="10.615" cy="7.056" r="5.243" fill="#fff" /><path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff" /></g></g></svg>
+<text x="155" y="670.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">Read matched file text</text>
+<text x="99" y="728.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">SearchM365: docText.</text>
+<text x="99" y="753.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Return actual title, link and text.</text>
+<text x="99" y="778.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Same delegated user token.</text>
+<rect x="630" y="630" width="505" height="193" rx="18" fill="#EFFAF7" stroke="#008575" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-40-e50dc341-b883-4e55-8651-97cc0be130ad" width="42" height="42" viewBox="0 0 18 18" x="652" y="652"><defs><linearGradient id="icon-40-a2eeded5-bd74-4136-ade6-a04d837899ca" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.064" stop-color="#0a7cd7" /><stop offset="0.338" stop-color="#2e8ce1" /><stop offset="0.594" stop-color="#4897e9" /><stop offset="0.822" stop-color="#589eed" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#icon-40-a2eeded5-bd74-4136-ade6-a04d837899ca)" /></svg>
+<text x="710" y="670.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">Text available: found</text>
+<text x="654" y="728.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Summarize only DocumentText.</text>
+<text x="654" y="753.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Label as SharePoint context.</text>
+<text x="654" y="778.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Provide the actual document link.</text>
+<rect x="1200" y="630" width="505" height="193" rx="18" fill="#FFFAEE" stroke="#B96900" stroke-opacity=".22" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-44-e50dc341-b883-4e55-8651-97cc0be130ad" width="42" height="42" viewBox="0 0 18 18" x="1222" y="652"><defs><linearGradient id="icon-44-a2eeded5-bd74-4136-ade6-a04d837899ca" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.064" stop-color="#0a7cd7" /><stop offset="0.338" stop-color="#2e8ce1" /><stop offset="0.594" stop-color="#4897e9" /><stop offset="0.822" stop-color="#589eed" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#icon-44-a2eeded5-bd74-4136-ade6-a04d837899ca)" /></svg>
+<text x="1280" y="670.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" fill="#000000" font-weight="650">Explicit failure outcomes</text>
+<text x="1224" y="728.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">not_found: absent OR restricted.</text>
+<text x="1224" y="753.2" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">unreadable: found, no readable text.</text>
+<text x="1224" y="778.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" fill="#000000" opacity=".64">Never invent or swap a document.</text>
+<rect x="75" y="907" width="1630" height="46" rx="23" fill="#F5F1FC" stroke="#6842C2" stroke-opacity=".22"/>
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-48-e50dc341-b883-4e55-8651-97cc0be130ad" width="26" height="26" viewBox="0 0 18 18" x="88" y="917"><defs><linearGradient id="icon-48-a2eeded5-bd74-4136-ade6-a04d837899ca" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.064" stop-color="#0a7cd7" /><stop offset="0.338" stop-color="#2e8ce1" /><stop offset="0.594" stop-color="#4897e9" /><stop offset="0.822" stop-color="#589eed" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#icon-48-a2eeded5-bd74-4136-ade6-a04d837899ca)" /></svg>
+<text x="125" y="934.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" fill="#000000">Authorization is enforced by Graph. Title matching and response wording do not grant access.</text>
+<polyline points="48,1000 1752,1000" fill="none" stroke="#64748B" stroke-opacity=".7" stroke-width="1.5"/>
+<text x="50" y="1030.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" fill="#000000" opacity=".64">Restricted briefing test: the authorized Finance analyst can read it; the unit manager receives not_found.</text>
+<text x="50" y="1052.4" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" fill="#000000" opacity=".64">Synthetic content only. A missing match does not prove that the document does not exist.</text>
 </svg>

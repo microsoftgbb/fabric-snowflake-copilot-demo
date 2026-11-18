@@ -5,6 +5,17 @@ For executive-facing views, see [the markitectures](markitecture.md).
 All data is synthetic; the observed-data
 cutoff is **15 Nov 2026**.
 
+## Solution at a glance
+
+[![Heath Services solution overview](../solution.png)](../solution.png)
+
+[Full-size PNG](../solution.png) | [SVG](../solution.svg) |
+[Editable source](../solution.excalidraw)
+
+The solution overview and supporting diagrams share one visual language:
+numbered stages, consistent cards, official product stencils, and explicit
+identity boundaries. [Icon sources and usage](architecture/icons/NOTICE.md).
+
 ## Platform and agent
 
 ![Current platform and agent architecture](architecture/current-architecture.svg)
