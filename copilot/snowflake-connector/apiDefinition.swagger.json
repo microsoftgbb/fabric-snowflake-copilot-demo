@@ -25,7 +25,7 @@
       "post": {
         "operationId": "AskClinicalDemand",
         "summary": "Generate SQL for a clinical demand question",
-        "description": "Step 1 of 2. Sends a natural-language question about ED visits, respiratory admissions, age 75+ share, occupancy, census, surge beds, length of stay, delayed discharge, isolation, constant observation, admissions by unit, overflow or the prior respiratory season to Snowflake Cortex Analyst. Returns an interpretation and a SQL statement; then call RunClinicalQuery with that SQL.",
+        "description": "Step 1 of 2. Sends a natural-language question about ED visits, respiratory admissions, age 75+ share, occupancy, census, surge beds, length of stay, delayed discharge, isolation, constant observation, admissions by unit, overflow or the prior respiratory season to Snowflake Cortex Analyst. Always call this first for every clinical demand question, before RunClinicalQuery. Returns an interpretation and a SQL statement; then call RunClinicalQuery with that SQL.",
         "parameters": [
           {"name": "X-Snowflake-Authorization-Token-Type", "in": "header", "required": true, "type": "string", "default": "OAUTH", "x-ms-visibility": "internal"},
           {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
@@ -95,7 +95,7 @@
       "post": {
         "operationId": "RunClinicalQuery",
         "summary": "Run the generated clinical SQL (read-only)",
-        "description": "Step 2 of 2. Executes the SQL statement returned by AskClinicalDemand as the signed-in user with the read-only HSS_DEMO_ROLE. Returns column metadata and rows. Data is synthetic.",
+        "description": "Step 2 of 2 - never call this first. Call it only after AskClinicalDemand has returned a SQL statement for the current question, and pass that statement exactly as returned. Never write, guess or edit SQL yourself: table and column names are only known to AskClinicalDemand, and any other SQL fails. Executes the statement as the signed-in user with the read-only HSS_DEMO_ROLE. Returns column metadata and rows. Data is synthetic.",
         "parameters": [
           {"name": "X-Snowflake-Authorization-Token-Type", "in": "header", "required": true, "type": "string", "default": "OAUTH", "x-ms-visibility": "internal"},
           {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
@@ -105,7 +105,7 @@
               "type": "object",
               "required": ["statement", "warehouse", "role", "timeout"],
               "properties": {
-                "statement": {"type": "string", "description": "The SQL statement returned by AskClinicalDemand (statement field)."},
+                "statement": {"type": "string", "description": "The statement field of the sql content item returned by AskClinicalDemand for this question, copied exactly. Never write or modify SQL yourself."},
                 "warehouse": {"type": "string", "default": "HSS_DEMO_WH", "x-ms-visibility": "internal"},
                 "role": {"type": "string", "default": "HSS_DEMO_ROLE", "x-ms-visibility": "internal"},
                 "timeout": {"type": "integer", "default": 60, "x-ms-visibility": "internal"}
