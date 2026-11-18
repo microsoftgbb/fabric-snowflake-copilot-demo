@@ -1,44 +1,54 @@
-"""Ask the published HSS CFO Orchestrator questions through the Copilot Studio client API.
+"""Ask the published Heath Services CFO Orchestrator questions through the Copilot Studio client API.
 
 Usage: python copilot/test_orchestrator.py "question 1" ["question 2" ...]
-Each question runs in a fresh conversation. Signs in once with a device code (cached in ~/.hss-demo, owner-only).
+Each question runs in a fresh conversation. Signs in once with a device code (cached in ~/.heath-services-demo, owner-only).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import json
 import os
-import sys
 
 import msal
 import requests
 
-HOST = "https://default952871299bbb40848485dc845ae7d1.43.environment.api.powerplatform.com"
-BOT = "hssfin_HSSCFOOrchestrator"
+HOST = required("COPILOT_ENVIRONMENT_URL")
+BOT = required("COPILOT_SCHEMA_NAME")
 BASE = f"{HOST}/copilotstudio/dataverse-backed/authenticated/bots/{BOT}/conversations"
 API = "api-version=2022-03-01-preview"
 
 
-CLIENT_ID = "15443c49-e27b-4d04-b163-4762ed0ed891"  # HSS Orchestrator Test Client (public, delegated Invoke only)
-TENANT = "95287129-9bbb-4084-8485-dc845ae7d143"
+CLIENT_ID = required("COPILOT_TEST_CLIENT_ID")  # Heath Services Orchestrator Test Client (public, delegated Invoke only)
+TENANT = required("ENTRA_TENANT_ID")
 SCOPES = ["https://api.powerplatform.com/CopilotStudio.Copilots.Invoke"]
-CACHE = os.path.expanduser("~/.hss-demo/copilot-test-token.json")
+CACHE = os.path.expanduser("~/.heath-services-demo/copilot-test-token.json")
 
 
-def token():
+def token(expected_upn=None, cache_path=CACHE):
+    expected_upn = expected_upn or required("TEST_USER_UPN")
     cache = msal.SerializableTokenCache()
-    if os.path.exists(CACHE):
-        cache.deserialize(open(CACHE).read())
+    if os.path.exists(cache_path):
+        cache.deserialize(Path(cache_path).read_text())
     app = msal.PublicClientApplication(CLIENT_ID, authority=f"https://login.microsoftonline.com/{TENANT}",
                                        token_cache=cache)
-    accounts = app.get_accounts()
+    accounts = [account for account in app.get_accounts()
+                if account["username"].casefold() == expected_upn.casefold()]
     result = app.acquire_token_silent(SCOPES, account=accounts[0]) if accounts else None
     if not result:
         flow = app.initiate_device_flow(scopes=SCOPES)
         print("SIGN-IN CODE |", flow["message"], flush=True)
         result = app.acquire_token_by_device_flow(flow)
     if "access_token" not in result:
-        sys.exit(f"token error: {result.get('error_description')}")
+        sys.exit("Sign-in failed; no token returned")
+    claims = result.get("id_token_claims", {})
+    actual_upn = claims.get("preferred_username") or claims.get("upn")
+    if not actual_upn or actual_upn.casefold() != expected_upn.casefold():
+        sys.exit("Signed-in identity does not match the explicitly selected test user")
     if cache.has_state_changed:
-        os.makedirs(os.path.dirname(CACHE), mode=0o700, exist_ok=True)
-        with os.fdopen(os.open(CACHE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        os.makedirs(os.path.dirname(cache_path), mode=0o700, exist_ok=True)
+        with os.fdopen(os.open(cache_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
             f.write(cache.serialize())
     return result["access_token"]
 
@@ -112,8 +122,8 @@ def ask(question, max_consents=8):
     return conv, answers, consents
 
 
-ORG = "https://orgc4015e29.crm.dynamics.com"
-BOT_ID = "e305410f-09f0-4bd3-82cd-34e33608ed8a"
+ORG = required("DATAVERSE_URL")
+BOT_ID = required("COPILOT_BOT_ID")
 
 
 def transcript_answer(conv):

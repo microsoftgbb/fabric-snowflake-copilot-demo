@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title description">
+<title id="title">Named-document request | per-user access flow</title>
+<desc id="description">Synthetic demo | Implemented by FindDocument.mcs.yml and the M365 Context Search connector</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+<rect width="1440" height="1100" fill="#ffffff"/>
+<text x="40" y="50.0" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#000000">Named-document request | per-user access flow</text>
+<text x="40" y="93.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Synthetic demo | Implemented by FindDocument.mcs.yml and the M365 Context Search connector</text>
+<polyline points="440,220 520,220" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="920,220 1000,220" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1200,290 1200,420" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1220" y="356.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">no match</text>
+<polyline points="1000,250 960,250 960,365 720,365 720,420" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="750" y="341.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">match</text>
+<polyline points="520,490 440,490" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="720,560 720,730" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="740" y="641.0" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">empty text</text>
+<rect x="40" y="150" width="400" height="140" rx="14" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
+<text x="60" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">User names a document</text>
+<text x="60" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Example: &quot;CFO briefing&quot;</text>
+<text x="60" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Route to Find a document</text>
+<rect x="520" y="150" width="400" height="140" rx="14" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
+<text x="540" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">SearchM365: siteFiles</text>
+<text x="540" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">List the configured site files</text>
+<text x="540" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Use the requesting user&#x27;s token</text>
+<rect x="1000" y="150" width="400" height="140" rx="14" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
+<text x="1020" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Match the requested title</text>
+<text x="1020" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">All title keywords must match</text>
+<text x="1020" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Choose first matching file</text>
+<rect x="1000" y="420" width="400" height="140" rx="14" fill="#FFF4CE" stroke="#F7630C" stroke-width="2"/>
+<text x="1020" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">No matching accessible file</text>
+<text x="1020" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Status: not_found</text>
+<text x="1020" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">May be absent OR restricted</text>
+<rect x="520" y="420" width="400" height="140" rx="14" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
+<text x="540" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">SearchM365: docText</text>
+<text x="540" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Read the matched file&#x27;s link</text>
+<text x="540" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Use the same user&#x27;s permissions</text>
+<rect x="40" y="420" width="400" height="140" rx="14" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
+<text x="60" y="458.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Text returned: found</text>
+<text x="60" y="486.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Summarize only DocumentText</text>
+<text x="60" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Actual title + SharePoint link</text>
+<rect x="520" y="730" width="400" height="140" rx="14" fill="#FFF4CE" stroke="#F7630C" stroke-width="2"/>
+<text x="540" y="768.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">No readable text: unreadable</text>
+<text x="540" y="796.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Say the file could not be read</text>
+<text x="540" y="824.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Return its actual link</text>
+<text x="40" y="638.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Success: label the document as</text>
+<text x="40" y="663.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">context, not governed data.</text>
+<text x="1000" y="638.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Not found: do not infer whether</text>
+<text x="1000" y="663.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">the document exists elsewhere.</text>
+<text x="40" y="948.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Document questions do not call Finance Views and never substitute another document.</text>
+<text x="40" y="973.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Microsoft Graph enforces access; agent instructions govern the wording, not authorization.</text>
+<text x="40" y="1028.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Tested outcome: Claudia can read the restricted CFO briefing; David receives not_found.</text>
+</svg>

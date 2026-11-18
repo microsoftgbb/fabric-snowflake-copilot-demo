@@ -260,7 +260,7 @@ def dimension_rows():
             "PayPeriodNumber": d["PayPeriodNumber"], "PayPeriodStart": d["PayPeriodStart"],
             "PayPeriodEnd": d["PayPeriodEnd"], "DaysInPayPeriod": C.PAY_PERIOD_LENGTH_DAYS,
             "PayPeriodLabel": f"PP {d['PayPeriodStart']:%d %b} - {d['PayPeriodEnd']:%d %b %Y}",
-            "Convention": "Illustrative biweekly (14-day) pay period - not a confirmed AHS convention",
+            "Convention": "Illustrative biweekly (14-day) pay period - not a confirmed organizational convention",
         })
     dims["dim_pay_period"] = list(periods.values())
     seasons = {}

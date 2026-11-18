@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">Heath Services | From hindsight to earlier action</title>
+<desc id="description">Executive story: observe clinical demand, anticipate labour budget exposure, and evaluate illustrative options with human approval.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000" font-weight="700">HEATH SERVICES  /  PREDICTIVE FINANCE DEMO</text>
+<text x="60" y="154.0" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#000000" font-weight="700">See demand earlier. Plan labour with context.</text>
+<text x="60" y="217.0" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#000000">&quot;What emerging clinical demand could put staffing over budget,</text>
+<text x="60" y="254.8" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#000000">and what options should we evaluate?&quot;</text>
+<polyline points="500,450 580,450" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1020,450 1100,450" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="330" width="440" height="250" rx="20" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
+<text x="85" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000" font-weight="700">01  OBSERVE</text>
+<text x="85" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#000000" font-weight="700">Clinical signals</text>
+<text x="85" y="480.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Respiratory admissions and age mix</text>
+<text x="85" y="508.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Occupancy and inpatient capacity</text>
+<text x="85" y="536.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Snowflake + shared OneLake files</text>
+<rect x="580" y="330" width="440" height="250" rx="20" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
+<text x="605" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000" font-weight="700">02  ANTICIPATE</text>
+<text x="605" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#000000" font-weight="700">Budget exposure</text>
+<text x="605" y="480.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Run-rate vs demand-driven outlook</text>
+<text x="605" y="508.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Unit-level forecasts and scenarios</text>
+<text x="605" y="536.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Governed Microsoft Fabric measures</text>
+<rect x="1100" y="330" width="440" height="250" rx="20" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
+<text x="1125" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000" font-weight="700">03  EVALUATE</text>
+<text x="1125" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#000000" font-weight="700">Options with context</text>
+<text x="1125" y="480.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Mail, Teams, meetings and documents</text>
+<text x="1125" y="508.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Constraints and required approvals</text>
+<text x="1125" y="536.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Microsoft 365 Copilot experience</text>
+<text x="60" y="665.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">CONNECTED SIGNALS. GOVERNED NUMBERS. PEOPLE IN CONTROL.</text>
+<text x="60" y="722.0" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#000000">A CFO conversation supported by finance, clinical demand and operational context.</text>
+<text x="60" y="752.8" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#000000">Illustrative options require human approval; no autonomous workforce actions.</text>
+<text x="60" y="833.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Synthetic proof of concept only. Forecasts are illustrative, not validated predictions or realized savings.</text>
+</svg>

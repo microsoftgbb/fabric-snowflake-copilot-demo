@@ -18,5 +18,5 @@ beginDialog:
 
       elseActions:
         - kind: SendActivity
-          id: sendMessage_hssNoEsc
+          id: sendMessage_heathServicesNoEsc
           activity: "I couldn't get an answer from the finance, clinical or Microsoft 365 sources for that. Try asking about labour budget, variance, pay-period or month-end forecasts, respiratory demand, or staffing options - for example: What emerging clinical demand is likely to put us over our staffing budget this month?"

@@ -11,7 +11,7 @@ import run_sql
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data" / "generator"))
-from hssfin.schemas import SNOWFLAKE_TABLES  # noqa: E402
+from heath_services_fin.schemas import SNOWFLAKE_TABLES  # noqa: E402
 
 OUT = ROOT / "data" / "out" / "snowflake"
 NAMES = {"clinical_demand": "CLINICAL_DEMAND", "admission_allocation": "ADMISSION_ALLOCATION",
@@ -44,7 +44,7 @@ def sf_type(col):
 def main():
     conn = run_sql.connect()
     cur = conn.cursor()
-    for s in ("USE ROLE ACCOUNTADMIN", "USE WAREHOUSE HSS_DEMO_WH", "USE DATABASE CLINICAL_DEMO",
+    for s in ("USE ROLE ACCOUNTADMIN", "USE WAREHOUSE HEATH_SERVICES_DEMO_WH", "USE DATABASE CLINICAL_DEMO",
               "CREATE OR REPLACE FILE FORMAT STAGING.CSV_FMT TYPE=CSV PARSE_HEADER=FALSE SKIP_HEADER=1 "
               "FIELD_OPTIONALLY_ENCLOSED_BY='\"' EMPTY_FIELD_AS_NULL=TRUE NULL_IF=('')",
               "CREATE STAGE IF NOT EXISTS STAGING.LANDING FILE_FORMAT=STAGING.CSV_FMT"):
@@ -57,10 +57,10 @@ def main():
         cur.execute(f"""CREATE OR REPLACE ICEBERG TABLE CLINICAL.{table} (
   {ddl}
 )
-EXTERNAL_VOLUME = 'ONELAKE_HSS_EXVOL'
+EXTERNAL_VOLUME = 'ONELAKE_HEATH_SERVICES_EXVOL'
 CATALOG = 'SNOWFLAKE'
 BASE_LOCATION = '{table.lower()}/'
-COMMENT = 'Synthetic PoC clinical data (not AHS data). Files stored in Fabric OneLake.'""")
+COMMENT = 'Synthetic PoC clinical data (fictional Heath Services data). Files stored in Fabric OneLake.'""")
         sel = ", ".join(f"${i + 1}::{sf_type(c)}" for i, c in enumerate(cols))
         cur.execute(f"INSERT INTO CLINICAL.{table} SELECT {sel} FROM @STAGING.LANDING/{src}/ (FILE_FORMAT => 'STAGING.CSV_FMT')")
         n = cur.execute(f"SELECT COUNT(*) FROM CLINICAL.{table}").fetchone()[0]

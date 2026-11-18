@@ -1,7 +1,10 @@
-"""Run a DAX query against the HSS semantic model: python dax.py "EVALUATE ..." """
+"""Run a DAX query against the Heath Services semantic model: python dax.py "EVALUATE ..." """
 import json, os, sys, urllib.request
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
 q = sys.argv[1]
-req = urllib.request.Request("https://api.powerbi.com/v1.0/myorg/groups/7feab92a-3dfc-44e7-979a-b4aeec04ef90/datasets/06099ef0-5441-45da-9745-a9607299f7dc/executeQueries",
+req = urllib.request.Request(f"https://api.powerbi.com/v1.0/myorg/groups/{required('FABRIC_WORKSPACE_ID')}/datasets/{required('FABRIC_MODEL_ID')}/executeQueries",
                              method="POST", data=json.dumps({"queries": [{"query": q}], "serializerSettings": {"includeNulls": True}}).encode(),
                              headers={"Authorization": "Bearer " + os.environ["PBI_TOKEN"], "Content-Type": "application/json"})
 try:

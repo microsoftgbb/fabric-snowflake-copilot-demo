@@ -14,8 +14,8 @@ from datetime import datetime, timezone
 
 from pyspark.sql import functions as F
 
-KV = "https://kv-hssfin-923221.vault.azure.net/"
-AOAI = "https://aoai-hssfin-ce-923221.openai.azure.com/openai/deployments/gpt-41/chat/completions?api-version=2024-10-21"
+KV = "${KEY_VAULT_URL}"
+AOAI = "${AZURE_OPENAI_CHAT_URL}"
 TABLE = "fin_predictive.variance_commentary"
 UNITS = ["U-MED1", "U-MED2", "U-RESP"]
 PLAN_OCC = {"2026-10": 0.88, "2026-11": 0.95, "2026-12": 0.95}

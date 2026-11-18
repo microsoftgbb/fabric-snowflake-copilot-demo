@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "HSS Finance Views",
+    "title": "Heath Services Finance Views",
     "version": "1.0",
     "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."
   },
@@ -29,7 +29,7 @@
             "in": "path",
             "required": true,
             "type": "string",
-            "default": "7feab92a-3dfc-44e7-979a-b4aeec04ef90",
+            "default": "${FABRIC_WORKSPACE_ID}",
             "x-ms-visibility": "internal"
           },
           {
@@ -37,7 +37,7 @@
             "in": "path",
             "required": true,
             "type": "string",
-            "default": "06099ef0-5441-45da-9745-a9607299f7dc",
+            "default": "${FABRIC_MODEL_ID}",
             "x-ms-visibility": "internal"
           },
           {

@@ -1,6 +1,6 @@
 # Medicine 2 Huddle Notes - November
 
-Unit Manager: David Mallory. Cost centre CC-MED2.
+Unit Manager: Unit manager. Cost centre CC-MED2.
 
 ## 12 November
 

@@ -1,15 +1,19 @@
-"""Verify Entra ID delegated access to Snowflake: Cortex Analyst (NL -> SQL) then SQL API execution (HSS_DEMO_ROLE).
+"""Verify Entra ID delegated access to Snowflake: Cortex Analyst (NL -> SQL) then SQL API execution (HEATH_SERVICES_DEMO_ROLE).
 
 Usage: python test_entra_path.py "question"
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import json
 import subprocess
-import sys
 import time
 import urllib.request
 
-HOST = "https://ssthvar-vt17452.snowflakecomputing.com"
-RESOURCE = "api://b7b2a1a9-e8af-4fbc-adcb-352a11e5025a"
+HOST = "https://" + required("SNOWFLAKE_HOST")
+RESOURCE = "api://" + required("SNOWFLAKE_RESOURCE_APP_ID")
 SEMANTIC_VIEW = "CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV"
 
 
@@ -37,7 +41,7 @@ def ask(question):
     print("Analyst:", text[:400])
     if not sql:
         return
-    r = post("/api/v2/statements", {"statement": sql, "timeout": 60, "warehouse": "HSS_DEMO_WH", "role": "HSS_DEMO_ROLE"}, tok)
+    r = post("/api/v2/statements", {"statement": sql, "timeout": 60, "warehouse": "HEATH_SERVICES_DEMO_WH", "role": "HEATH_SERVICES_DEMO_ROLE"}, tok)
     cols = [c["name"] for c in r["resultSetMetaData"]["rowType"]]
     print("Columns:", cols)
     for row in r["data"][:20]:

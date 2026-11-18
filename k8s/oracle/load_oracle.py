@@ -1,7 +1,7 @@
 """Create the HRFIN schema in the simulated on-prem Oracle database and load observed HR/Finance data.
 
 Run with a port-forward to the in-cluster service:
-  kubectl -n hss-onprem port-forward svc/oracle-hrfin 1521:1521
+  kubectl -n heath-services-onprem port-forward svc/oracle-hrfin 1521:1521
   ORACLE_DSN=localhost:1521/FREEPDB1 ORACLE_USER=HRFIN ORACLE_PASSWORD=... python load_oracle.py
 Holdout (post-AsOfDate) rows are never loaded.
 """
@@ -15,8 +15,8 @@ import oracledb
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "data" / "generator"))
-from hssfin.io import read_csv  # noqa: E402
-from hssfin.schemas import ORACLE_TABLES, REFERENCE_TABLES  # noqa: E402
+from heath_services_fin.io import read_csv  # noqa: E402
+from heath_services_fin.schemas import ORACLE_TABLES, REFERENCE_TABLES  # noqa: E402
 
 OUT = ROOT / "data" / "out"
 TABLES = {  # Oracle table name: (source csv, primary key columns)
@@ -73,7 +73,7 @@ def main():
         cur.execute(f"BEGIN EXECUTE IMMEDIATE 'DROP TABLE {table} PURGE'; EXCEPTION WHEN OTHERS THEN NULL; END;")
         ddl = ",\n  ".join(f"{snake(c)} {oracle_type(c)}" for c in cols)
         cur.execute(f"CREATE TABLE {table} (\n  {ddl},\n  CONSTRAINT PK_{table} PRIMARY KEY ({', '.join(snake(c) for c in pk)})\n)")
-        cur.execute(f"COMMENT ON TABLE {table} IS 'Synthetic PoC data - simulated on-premises HR/Finance system (not AHS data)'")
+        cur.execute(f"COMMENT ON TABLE {table} IS 'Synthetic PoC data - simulated on-premises HR/Finance system (fictional Heath Services data)'")
         rows = read_csv(OUT / csv_path)
         binds = ", ".join(f":{i + 1}" for i in range(len(cols)))
         cur.executemany(f"INSERT INTO {table} ({', '.join(snake(c) for c in cols)}) VALUES ({binds})",

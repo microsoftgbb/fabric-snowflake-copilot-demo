@@ -1,19 +1,23 @@
 """Create and run a Fabric data pipeline that copies the HRFIN tables from the simulated on-prem Oracle
-(through the on-prem data gateway) into LH00_hss_lakehouse schema `oracle_hrfin`.
+(through the on-prem data gateway) into LH00_heath-services_lakehouse schema `oracle_hrfin`.
 
 Env: FABRIC_TOKEN
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import base64
 import json
 import os
-import sys
 import time
 import urllib.request
 
 API = "https://api.fabric.microsoft.com/v1"
-WS = "7feab92a-3dfc-44e7-979a-b4aeec04ef90"
-LH = "0252d75b-2a29-48a6-a4b4-baf552e29759"
-CONNECTION = "a89f1b5f-3cde-4535-8fff-5948bb6abcf3"
+WS = required("FABRIC_WORKSPACE_ID")
+LH = required("FABRIC_LAKEHOUSE_ID")
+CONNECTION = required("FABRIC_ORACLE_CONNECTION_ID")
 NAME = "06 - Ingest Oracle HR-Finance (on-prem gateway)"
 TABLES = ["WORKFORCE_STAFFING", "WORKFORCE_COST_RATE", "FINANCE_LEDGER", "LABOUR_BUDGET", "ORG_UNIT",
           "COST_CENTRE", "STAFF_CATEGORY"]
@@ -58,7 +62,7 @@ def copy_activity(table):
                     "typeProperties": {"schema": "oracle_hrfin", "table": table.lower()},
                     "schema": [],
                     "linkedService": {
-                        "name": "LH00_hss_lakehouse",
+                        "name": required("FABRIC_LAKEHOUSE_NAME"),
                         "properties": {"type": "Lakehouse", "typeProperties": {
                             "workspaceId": WS, "artifactId": LH, "rootFolder": "Tables"}, "annotations": []},
                     },

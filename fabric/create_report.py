@@ -4,6 +4,11 @@ Pages follow the demo: 1 Look back (#4) -> 2 Ask (#6) -> 3 Warn (#1) -> 4 Antici
 Every page carries the synthetic-data notice. All numbers come from governed measures.
 Usage: FABRIC_TOKEN=... python create_report.py
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import base64
 import hashlib
 import json
@@ -12,10 +17,10 @@ import time
 import urllib.request
 
 API = "https://api.fabric.microsoft.com/v1"
-WS = "7feab92a-3dfc-44e7-979a-b4aeec04ef90"
+WS = required("FABRIC_WORKSPACE_ID")
 NAME = "09 - CFO Predictive Finance"
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
-NOTICE = ("Synthetic demonstration data - not AHS results. Fictional Prairie Valley Regional Hospital. "
+NOTICE = ("Synthetic demonstration data - fictional Heath Services. Fictional Prairie Valley Regional Hospital. "
           "Clinical demand: Snowflake (read in place via OneLake, no copy). Workforce & finance: Oracle (simulated on-premises). "
           "AsOfDate 15 Nov 2026. Pay period is an illustrative 14-day convention.")
 W = 1440
@@ -249,8 +254,8 @@ def definition():
         {"path": "definition.pbir", "payload": b64({
             "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
             "version": "4.0", "datasetReference": {"byConnection": {"connectionString":
-                'Data Source="powerbi://api.powerbi.com/v1.0/myorg/HSS Data & AI Ecosystem";initial catalog="05 - HSS Shared Services Model";'
-                "integrated security=ClaimsToken;semanticmodelid=06099ef0-5441-45da-9745-a9607299f7dc"}}})},
+                f'Data Source="powerbi://api.powerbi.com/v1.0/myorg/{required("FABRIC_WORKSPACE_NAME")}";initial catalog="{required("FABRIC_MODEL_NAME")}";'
+                f"integrated security=ClaimsToken;semanticmodelid={required('FABRIC_MODEL_ID')}"}}})},
         {"path": "definition/version.json", "payload": b64({"$schema": f"{SCHEMA}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})},
         {"path": "definition/report.json", "payload": b64({"$schema": f"{SCHEMA}/report/3.3.0/schema.json",
                                                             "themeCollection": {"baseTheme": {"name": "CY24SU10", "reportVersionAtImport": {"visual": "2.12.0", "report": "3.3.0", "page": "2.1.0"}, "type": "SharedResources"}},

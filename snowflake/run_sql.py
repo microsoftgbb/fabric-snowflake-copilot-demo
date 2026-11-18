@@ -1,37 +1,38 @@
-"""Run a Snowflake SQL file with credentials from ~/.snowflake/hss-poc.env.
+"""Render and execute SQL with explicitly configured environment credentials.
 
-Usage: python run_sql.py <file.sql> [more.sql ...]
-Statements are split on ';' at end of line; each result is printed briefly.
+Usage: python snowflake/run_sql.py [--render-only] file.sql [...]
+Execution stops on the first failure; DDL is not transactionally rolled back.
 """
+import argparse
 import os
-import sys
 from pathlib import Path
+import sys
 
-import snowflake.connector
-
-
-def env():
-    vals = {}
-    for line in (Path.home() / ".snowflake" / "hss-poc.env").read_text().splitlines():
-        if "=" in line:
-            k, v = line.split("=", 1)
-            vals[k.strip()] = v.strip()
-    return vals
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required, render_document
 
 
 def connect():
-    e = env()
-    return snowflake.connector.connect(account=e["SNOWFLAKE_ACCOUNT"], user=e["SNOWFLAKE_USER"],
-                                       password=e["SNOWFLAKE_PASSWORD"], login_timeout=30)
+    import snowflake.connector
+    password = os.environ.get("SNOWFLAKE_PASSWORD")
+    if not password:
+        raise ValueError("Set SNOWFLAKE_PASSWORD using your approved credential store")
+    return snowflake.connector.connect(
+        account=required("SNOWFLAKE_ACCOUNT"),
+        user=required("SNOWFLAKE_USER"),
+        password=password, login_timeout=30)
 
 
 def statements(text):
     buf = []
+    quoted = False
     for line in text.splitlines():
         if line.strip().startswith("--") and not buf:
             continue
+        # These repository templates use $$ for multi-line semantic-view instructions.
+        quoted ^= bool(line.count("$$") % 2)
         buf.append(line)
-        if line.rstrip().endswith(";"):
+        if line.rstrip().endswith(";") and not quoted:
             stmt = "\n".join(buf).strip().rstrip(";")
             buf = []
             if stmt:
@@ -41,17 +42,20 @@ def statements(text):
 
 
 def main():
-    conn = connect()
-    cur = conn.cursor()
-    for f in sys.argv[1:]:
-        for stmt in statements(Path(f).read_text()):
-            first = " ".join(stmt.split())[:90]
-            try:
-                rows = cur.execute(stmt).fetchall()
-                print(f"OK   {first} -> {str(rows[:1])[:120] if rows else ''}")
-            except Exception as ex:  # report and continue
-                print(f"FAIL {first}\n     {ex}")
-    conn.close()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--render-only", action="store_true")
+    parser.add_argument("files", nargs="+", type=Path)
+    args = parser.parse_args()
+    rendered = [render_document(path) for path in args.files]
+    if args.render_only:
+        print("\n".join(rendered))
+        return
+    with connect() as connection:
+        with connection.cursor() as cursor:
+            for text in rendered:
+                for statement in statements(text):
+                    cursor.execute(statement)
+                    print("OK", statement.splitlines()[0][:90])
 
 
 if __name__ == "__main__":

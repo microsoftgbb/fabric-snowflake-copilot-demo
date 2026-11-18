@@ -1,7 +1,12 @@
 """Print physical Delta schemas (from _delta_log) for lakehouse tables, used to author TMDL."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import json, os, sys, urllib.request
-BASE = "https://onelake.dfs.fabric.microsoft.com/7feab92a-3dfc-44e7-979a-b4aeec04ef90"
-LH = "0252d75b-2a29-48a6-a4b4-baf552e29759"
+BASE = f"https://onelake.dfs.fabric.microsoft.com/{required('FABRIC_WORKSPACE_ID')}"
+LH = required("FABRIC_LAKEHOUSE_ID")
 H = {"Authorization": "Bearer " + os.environ["STORAGE_TOKEN"], "x-ms-version": "2023-11-03"}
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=H)) as r:

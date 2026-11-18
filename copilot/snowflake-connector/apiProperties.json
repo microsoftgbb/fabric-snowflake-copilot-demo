@@ -5,19 +5,19 @@
         "type": "oauthSetting",
         "oAuthSettings": {
           "identityProvider": "aad",
-          "clientId": "d66dfe34-32eb-4bda-858c-c98a6dfd3edc",
+          "clientId": "${SNOWFLAKE_CONNECTOR_CLIENT_ID}",
           "scopes": [],
           "redirectMode": "Global",
           "redirectUrl": "https://global.consent.azure-apim.net/redirect",
           "properties": {
             "IsFirstParty": "False",
-            "AzureActiveDirectoryResourceId": "api://b7b2a1a9-e8af-4fbc-adcb-352a11e5025a",
+            "AzureActiveDirectoryResourceId": "api://${SNOWFLAKE_RESOURCE_APP_ID}",
             "IsOnbehalfofLoginSupported": false
           },
           "customParameters": {
             "loginUri": {"value": "https://login.microsoftonline.com"},
-            "tenantId": {"value": "95287129-9bbb-4084-8485-dc845ae7d143"},
-            "resourceUri": {"value": "api://b7b2a1a9-e8af-4fbc-adcb-352a11e5025a"},
+            "tenantId": {"value": "${ENTRA_TENANT_ID}"},
+            "resourceUri": {"value": "api://${SNOWFLAKE_RESOURCE_APP_ID}"},
             "enableOnbehalfOfLogin": {"value": "false"}
           }
         }
@@ -26,7 +26,7 @@
     "iconBrandColor": "#29B5E8",
     "capabilities": [],
     "policyTemplateInstances": [],
-    "publisher": "HSS PoC",
-    "stackOwner": "HSS PoC"
+    "publisher": "Heath Services PoC",
+    "stackOwner": "Heath Services PoC"
   }
 }

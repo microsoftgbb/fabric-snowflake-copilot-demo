@@ -1,34 +1,98 @@
 #!/usr/bin/env bash
-# Simulated "on-prem" network edge: Windows VM that hosts the On-premises data gateway,
-# peered to the AKS VNet that runs the Oracle HR/Finance database. No inbound access.
-set -uo pipefail
-S=${S:-ME-Caldova63232896-dicasati-1}
-RG=rg-hss-finance-poc
-LOC=westus2
-KV=kv-hssfin-923221
-MC=MC_rg-byoaks-caldova-westus2_aks-byoaks-caldova-westus2_westus2
-AKSVNET=aks-vnet-30530378
-VNET=vnet-hss-onprem
-VM=vm-hss-gw01
-q() { "$@" --subscription "$S" -o none 2>&1 | { grep -viE 'warning|serviceconnector|deadlock' || true; }; }
+# shfmt -i 2 -ci -w
+set -Eeuo pipefail
+trap exit SIGINT SIGTERM
 
-q az network nsg create -g $RG -n nsg-hss-gw -l $LOC
-q az network nsg rule create -g $RG --nsg-name nsg-hss-gw -n deny-all-inbound --priority 4000 --direction Inbound --access Deny --protocol '*' --source-address-prefixes '*' --destination-port-ranges '*'
-q az network vnet create -g $RG -n $VNET -l $LOC --address-prefixes 10.60.0.0/24 --subnet-name snet-gateway --subnet-prefixes 10.60.0.0/26 --network-security-group nsg-hss-gw
+# Simulated on-premises gateway network. No inbound access; no credentials generated.
+AZURE_SUBSCRIPTION_ID=${AZURE_SUBSCRIPTION_ID:-}
+RESOURCE_GROUP=${RESOURCE_GROUP:-}
+LOCATION=${LOCATION:-}
+KEY_VAULT_NAME=${KEY_VAULT_NAME:-}
+AKS_RESOURCE_GROUP=${AKS_RESOURCE_GROUP:-}
+AKS_VNET_NAME=${AKS_VNET_NAME:-}
+GATEWAY_VNET_NAME=${GATEWAY_VNET_NAME:-vnet-heath-services-onprem}
+GATEWAY_VM_NAME=${GATEWAY_VM_NAME:-vm-heath-services-gateway}
+GATEWAY_ADMIN_USER=${GATEWAY_ADMIN_USER:-}
+GATEWAY_ADDRESS_PREFIX=${GATEWAY_ADDRESS_PREFIX:-}
+GATEWAY_SUBNET_PREFIX=${GATEWAY_SUBNET_PREFIX:-}
+NSG_NAME=${NSG_NAME:-nsg-heath-services-gateway}
+PUBLIC_IP_NAME=${PUBLIC_IP_NAME:-pip-heath-services-gateway}
 
-LOCAL_ID=$(az network vnet show -g $RG -n $VNET --subscription $S --query id -o tsv 2>/dev/null)
-REMOTE_ID=$(az network vnet show -g $MC -n $AKSVNET --subscription $S --query id -o tsv 2>/dev/null)
-q az network vnet peering create -g $RG --vnet-name $VNET -n to-aks --remote-vnet "$REMOTE_ID" --allow-vnet-access
-q az network vnet peering create -g $MC --vnet-name $AKSVNET -n to-hss-onprem --remote-vnet "$LOCAL_ID" --allow-vnet-access
+__usage="
+  -x install|check-deps   Provision the gateway network/VM, or check dependencies.
+Required environment: AZURE_SUBSCRIPTION_ID, RESOURCE_GROUP, LOCATION, KEY_VAULT_NAME,
+AKS_RESOURCE_GROUP, AKS_VNET_NAME, GATEWAY_ADMIN_USER, GATEWAY_ADDRESS_PREFIX,
+GATEWAY_SUBNET_PREFIX. Store gateway-vm-admin-password in your vault beforehand.
+Review address ranges and obtain approval before install."
 
-if ! az keyvault secret show --vault-name $KV -n gateway-vm-admin-password --subscription $S -o none 2>/dev/null; then
-  PW=$(python3 -c "import secrets,string; a=string.ascii_letters+string.digits; print('Gw!'+''.join(secrets.choice(a) for _ in range(20))+'7a')")
-  q az keyvault secret set --vault-name $KV -n gateway-vm-admin-password --value "$PW"
-fi
-PW=$(az keyvault secret show --vault-name $KV -n gateway-vm-admin-password --subscription $S --query value -o tsv 2>/dev/null)
+usage() { printf 'usage: %s [options]\n%s\n' "${0##*/}" "$__usage"; }
+print_header() { printf '\nHeath Services gateway VM\n=========================\n'; }
+log() { printf '[%s] %s\n' "$(date +%r)" "$*"; }
 
-q az network public-ip create -g $RG -n pip-hss-gw -l $LOC --sku Standard --allocation-method Static
-q az vm create -g $RG -n $VM -l $LOC --image MicrosoftWindowsServer:WindowsServer:2022-datacenter-azure-edition:latest \
-  --size Standard_D2s_v5 --admin-username hssadmin --admin-password "$PW" --vnet-name $VNET --subnet snet-gateway \
-  --public-ip-address pip-hss-gw --nsg "" --license-type Windows_Server --tags project=hss-finance-poc role=onprem-data-gateway
-echo "VM provisioned: $(az vm show -g $RG -n $VM --subscription $S --query provisioningState -o tsv 2>/dev/null)"
+check_dependencies() {
+  local tool
+  for tool in az; do
+    command -v "$tool" >/dev/null || { log "Missing dependency: $tool"; return 1; }
+  done
+}
+
+az_quiet() { az "$@" --subscription "$AZURE_SUBSCRIPTION_ID" --output none; }
+
+do_install() {
+  check_dependencies
+  local local_id remote_id password
+  : "${AZURE_SUBSCRIPTION_ID:?Set AZURE_SUBSCRIPTION_ID}"
+  : "${RESOURCE_GROUP:?Set RESOURCE_GROUP}"
+  : "${LOCATION:?Set LOCATION}"
+  : "${KEY_VAULT_NAME:?Set KEY_VAULT_NAME}"
+  : "${AKS_RESOURCE_GROUP:?Set AKS_RESOURCE_GROUP}"
+  : "${AKS_VNET_NAME:?Set AKS_VNET_NAME}"
+  : "${GATEWAY_ADMIN_USER:?Set GATEWAY_ADMIN_USER}"
+  : "${GATEWAY_ADDRESS_PREFIX:?Set GATEWAY_ADDRESS_PREFIX}"
+  : "${GATEWAY_SUBNET_PREFIX:?Set GATEWAY_SUBNET_PREFIX}"
+  password=$(az keyvault secret show --vault-name "$KEY_VAULT_NAME" -n gateway-vm-admin-password \
+    --subscription "$AZURE_SUBSCRIPTION_ID" --query value -o tsv)
+  [[ -n "$password" ]] || { log "Missing gateway administrator credential"; return 1; }
+  az_quiet network nsg create -g "$RESOURCE_GROUP" -n "$NSG_NAME" -l "$LOCATION"
+  az_quiet network nsg rule create -g "$RESOURCE_GROUP" --nsg-name "$NSG_NAME" -n deny-all-inbound \
+    --priority 4000 --direction Inbound --access Deny --protocol '*' --source-address-prefixes '*' --destination-port-ranges '*'
+  az_quiet network vnet create -g "$RESOURCE_GROUP" -n "$GATEWAY_VNET_NAME" -l "$LOCATION" \
+    --address-prefixes "$GATEWAY_ADDRESS_PREFIX" --subnet-name snet-gateway \
+    --subnet-prefixes "$GATEWAY_SUBNET_PREFIX" --network-security-group "$NSG_NAME"
+  local_id=$(az network vnet show -g "$RESOURCE_GROUP" -n "$GATEWAY_VNET_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --query id -o tsv)
+  remote_id=$(az network vnet show -g "$AKS_RESOURCE_GROUP" -n "$AKS_VNET_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --query id -o tsv)
+  az_quiet network vnet peering create -g "$RESOURCE_GROUP" --vnet-name "$GATEWAY_VNET_NAME" -n to-aks --remote-vnet "$remote_id" --allow-vnet-access
+  az_quiet network vnet peering create -g "$AKS_RESOURCE_GROUP" --vnet-name "$AKS_VNET_NAME" -n to-heath-services-onprem --remote-vnet "$local_id" --allow-vnet-access
+  # Outbound connectivity for gateway registration; the NSG denies all inbound traffic.
+  az_quiet network public-ip create -g "$RESOURCE_GROUP" -n "$PUBLIC_IP_NAME" -l "$LOCATION" --sku Standard --allocation-method Static
+  az_quiet vm create -g "$RESOURCE_GROUP" -n "$GATEWAY_VM_NAME" -l "$LOCATION" \
+    --image MicrosoftWindowsServer:WindowsServer:2022-datacenter-azure-edition:latest \
+    --size Standard_D2s_v5 --admin-username "$GATEWAY_ADMIN_USER" --admin-password "$password" \
+    --vnet-name "$GATEWAY_VNET_NAME" --subnet snet-gateway --public-ip-address "$PUBLIC_IP_NAME" \
+    --nsg "" --license-type Windows_Server --tags project=heath-services-finance role=onprem-data-gateway
+  unset password
+  log "Gateway VM provisioned"
+}
+
+exec_case() {
+  case "$1" in
+    install) do_install ;;
+    check-deps) check_dependencies ;;
+    *) usage; return 1 ;;
+  esac
+}
+
+main() {
+  local action="" opt
+  while getopts "hx:" opt; do
+    case "$opt" in
+      h) usage; return 0 ;;
+      x) action="$OPTARG" ;;
+      *) usage; return 1 ;;
+    esac
+  done
+  if [[ -z "$action" ]]; then print_header; usage; return 0; fi
+  exec_case "$action"
+}
+main "$@"
+exit 0

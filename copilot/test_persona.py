@@ -1,13 +1,16 @@
 """Run demo checks through the published orchestrator as a given persona (device-code sign-in, cached per persona).
 
-Usage: python copilot/test_persona.py <david|claudia>
+Usage: python copilot/test_persona.py <cfo|analyst|manager> [labels]
 """
 import json, os, sys, time
-import msal, requests
+import requests
 sys.path.insert(0, os.path.dirname(__file__))
 import test_orchestrator as t
 
 persona = sys.argv[1]
+PERSONAS = {"cfo": "CFO_UPN", "analyst": "FINANCE_ANALYST_UPN", "manager": "UNIT_MANAGER_UPN"}
+if persona not in PERSONAS:
+    sys.exit("Choose cfo, analyst or manager")
 QUESTIONS = [q for q in [
     ("finance", "What was the hospital total labour variance in October 2026?"),
     ("snowflake", "How many respiratory admissions per day did we have 9-15 November 2026?"),
@@ -17,20 +20,8 @@ QUESTIONS = [q for q in [
 
 
 def token():
-    path = os.path.expanduser(f"~/.hss-demo/{persona}-token.json")
-    cache = msal.SerializableTokenCache()
-    if os.path.exists(path):
-        cache.deserialize(open(path).read())
-    app = msal.PublicClientApplication(t.CLIENT_ID, authority=f"https://login.microsoftonline.com/{t.TENANT}", token_cache=cache)
-    acc = [a for a in app.get_accounts() if a["username"].lower().startswith(persona[:5])]
-    res = app.acquire_token_silent(t.SCOPES, account=acc[0]) if acc else None
-    if not res:
-        flow = app.initiate_device_flow(scopes=t.SCOPES)
-        print(f"SIGN-IN CODE | {persona} | {flow['user_code']}", flush=True)
-        res = app.acquire_token_by_device_flow(flow)
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
-        f.write(cache.serialize())
-    return res["access_token"]
+    path = os.path.expanduser(f"~/.heath-services-demo/{persona}-token.json")
+    return t.token(t.required(PERSONAS[persona]), path)
 
 
 h = {"Authorization": f"Bearer {token()}", "Content-Type": "application/json", "Accept": "text/event-stream"}

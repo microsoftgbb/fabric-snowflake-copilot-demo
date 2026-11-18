@@ -6,12 +6,16 @@ sent in clear text.
 
 Env: FABRIC_TOKEN, ORACLE_PASSWORD
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import base64
 import hmac
 import hashlib
 import json
 import os
-import sys
 import urllib.request
 
 from cryptography.hazmat.primitives import hashes, padding as sym_padding
@@ -19,9 +23,9 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 API = "https://api.fabric.microsoft.com/v1"
-GATEWAY_ID = "da428519-edbf-4cc7-8a24-2e6a9efd6b66"
-SERVER = "10.224.0.7:1521/FREEPDB1"
-NAME = "hss-onprem-oracle-hrfin"
+GATEWAY_ID = required("FABRIC_GATEWAY_ID")
+SERVER = required("ORACLE_DSN")
+NAME = "heath-services-onprem-oracle-hrfin"
 
 
 def call(method, path, body=None):

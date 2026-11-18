@@ -1,60 +1,49 @@
-# Fabric + Snowflake + Microsoft 365 Copilot: predictive finance demo
+# Heath Services: predictive finance with Fabric, Snowflake and Microsoft 365 Copilot
 
-A proof of concept in which a hospital CFO asks a Copilot Studio agent, in
-Microsoft 365 Copilot:
+A fictional hospital CFO asks: **“What emerging clinical demand is likely to put
+us over our staffing budget this month, and what can we do about it?”**
 
-> What emerging clinical demand is likely to put us over our staffing budget
-> this month, and what can we do about it?
-
-The answer combines governed finance numbers (Fabric semantic model), clinical
-drill-downs (Snowflake Cortex Analyst) and context from people (Microsoft 365
-mail, Teams, calendar and SharePoint).
-
-**All data is synthetic. Nothing here is real patient, workforce or financial data.**
+**All patient, workforce, financial and Microsoft 365 story content is synthetic.**
+Observed data ends **15 November 2026**; later values are illustrative forecasts.
 
 ## Architecture
 
-| Layer | What it does | Where |
+![Current architecture](docs/architecture/current-architecture.svg)
+
+- [Technical architecture and document-access flow](docs/architecture.md)
+- [Executive markitectures](docs/markitecture.md) (editable diagram sources included)
+- [Ten-minute executive narrative and reference values](docs/demo-script.md)
+
+Oracle on AKS simulates workforce/finance sources, copied through a gateway into
+Fabric. Snowflake manages clinical Iceberg files in OneLake; Fabric shortcuts
+read those same files. Gold notebooks materialize derived forecasts.
+
+Microsoft 365 Copilot → Copilot Studio uses three routes:
+
+| Route | Implementation | Identity |
 |---|---|---|
-| Source systems | Oracle (workforce/finance) on AKS; Snowflake (clinical demand) | `k8s/oracle`, `snowflake/`, `data/generator` |
-| Fabric | Gateway pipeline, Bronze/Silver/Gold notebooks, semantic model, report | `infra/`, `fabric/` |
-| Agent | Copilot Studio orchestrator, topics and three custom connectors | `copilot/` |
-| Microsoft 365 content | Staged mail, chat, meeting and documents | `workiq/` |
+| Finance | Five fixed DAX Finance Views over the semantic model | Shared maker |
+| Clinical drill-down | Cortex Analyst → SQL API, read-only Snowflake role | Shared maker |
+| Microsoft 365 context/documents | Graph Context Search and `FindDocument` | Invoker: requesting user |
 
-The agent's tools:
+Graph permissions enforce access to Microsoft 365 content. Finance and clinical
+results are shared aggregates, **not per-user finance RLS**. Prompt rules guide
+routing and attribution; they do not enforce authorization. No agent-level
+SharePoint knowledge, Fabric data-agent route or Work IQ MCP runtime is used.
+The `workiq/` folder holds synthetic content for staging, not a runtime service.
 
-- **Finance Views:** fixed DAX views over the semantic model. These are the only source of finance numbers.
-- **Snowflake:** Cortex Analyst generates the SQL, then the SQL API runs it under a read-only role.
-- **M365 Context Search:** Graph search, a site file listing and document text, all run as the signed-in user.
+## Recreate and validate
 
-## Security model
+Use the [Heath Services demo skill](.github/skills/heath-services-demo/SKILL.md)
+for configuration, platform setup, agent wiring, content staging and validation.
+It distinguishes local checks from approved cloud operations.
 
-| Property | Enforced by | Status |
-|---|---|---|
-| A user only sees mail, chats, events and files they can open | Microsoft Graph, using the user's own delegated token (connector runs in Invoker mode) | Verified for two test users, including a restricted document |
-| Finance and clinical tools are read-only | DAX queries through the Power BI `executeQueries` API (read-only by design); Snowflake role with only `SELECT`/`USAGE` grants | Plausible (grants inspected; no write was attempted to confirm it's denied) |
-| Agent access is limited to one Entra security group | Agent install scope in the Microsoft 365 admin center, Fabric workspace roles, Dataverse team | Plausible (configured, not negatively tested) |
-| Finance numbers come only from governed views; no derived figures | Agent instructions and tool descriptions | Not a boundary: model behaviour, verified only by repeated tests |
+Deployment targets and identities must be explicitly configured: see
+[`.env.example`](.env.example). `configure.py` renders templates into ignored
+`deployment/`; missing or invalid values fail rather than targeting a previous
+tenant. Keep credentials in an approved secret store, never in tracked files.
 
-- **Shared credentials:** the finance and Snowflake tools use the maker's connection. Every authorised user therefore sees the same aggregate data. Per-user row-level security is out of scope.
-- **Secrets:** none are stored in this repo. Scripts read them from Azure Key Vault or environment variables. Don't commit `.env` files, tokens or connection strings.
-- **Untrusted input:** treat retrieved documents, email text and model output as untrusted input. They never grant access or approve actions.
-
-## Getting started
-
-1. Build the data platform: `data/generator`, `k8s/oracle`, `infra/`, `snowflake/` (SQL files in numeric order), then `fabric/`.
-2. Build and wire the agent: [docs/copilot-studio-ui-steps.md](docs/copilot-studio-ui-steps.md).
-3. Run the demo: [docs/demo-script.md](docs/demo-script.md).
-
-Tests: `copilot/test_persona.py <persona> [labels]` runs scripted questions as a
-test user, and `fabric/validate_measures.py` checks the semantic-model measures
-against reference values.
-
-Scripts contain tenant-specific IDs and names from the original demo tenant;
-replace them with your own before running.
-
-## Known limitations
-
-- Copilot Studio connector changes made with `pac connector update` don't reach the runtime. Use `copilot/update_connector_runtime.py` instead.
-- Each user approves the M365 Context Search connection once ("Connect to continue").
-- Microsoft 365 Copilot sometimes exposes tool-call metadata to the user; the `SuppressToolCallLeaks` topic hides it.
+Logical resource, module and agent names have been anonymized. These sources
+are **not a drop-in update for an existing deployment**: recreate or explicitly
+map resources, OAuth apps, connectors and connection references first.
+Only the worktree is sanitized; **prior Git history is not cleaned**.

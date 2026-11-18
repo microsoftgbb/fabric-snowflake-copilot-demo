@@ -1,7 +1,7 @@
 """Single source of truth for the synthetic PoC scenario.
 
 Every number here is a fictional demonstration assumption. None of it is an
-Alberta benchmark, an AHS convention or a labour-agreement term.
+regional benchmark, an organizational convention or a labour-agreement term.
 """
 from datetime import date
 
@@ -18,7 +18,7 @@ PRIOR_SEASON_START = date(2025, 10, 1)
 PRIOR_SEASON_END = date(2026, 1, 31)
 PRIOR_WARMUP_START = date(2025, 8, 15)
 
-# Biweekly pay period: illustrative and configurable until AHS confirms its convention.
+# Biweekly pay period: illustrative and configurable until an organization confirms its convention.
 PAY_PERIOD_ANCHOR = date(2026, 9, 27)    # first day of a pay period
 PAY_PERIOD_LENGTH_DAYS = 14
 

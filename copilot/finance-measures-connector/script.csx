@@ -64,7 +64,7 @@ public class Script : ScriptBase
         result.Content = CreateJsonContent(new JObject
         {
             ["view"] = view,
-            ["source"] = "Fabric semantic model governed measures (synthetic demonstration data - not AHS results)",
+            ["source"] = "Fabric semantic model governed measures (synthetic demonstration data - fictional Heath Services)",
             ["currency"] = "CAD",
             ["rows"] = rows.ToString(Newtonsoft.Json.Formatting.None)
         }.ToString());

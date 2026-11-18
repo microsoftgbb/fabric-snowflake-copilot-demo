@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$log = "C:\hss-gateway-install.log"
+$log = "C:\heath-services-gateway-install.log"
 function Log($m) { "$(Get-Date -Format s) $m" | Tee-Object -FilePath $log -Append }
 
 if (-not (Get-PackageProvider -ListAvailable -Name NuGet -ErrorAction SilentlyContinue)) {

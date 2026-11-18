@@ -1,5 +1,5 @@
-displayName: HSS CFO Orchestrator
-schemaName: hssfin_HSSCFOOrchestrator
+displayName: Heath Services CFO Orchestrator
+schemaName: ${COPILOT_SCHEMA_NAME}
 accessControlPolicy: GroupMembership
 authenticationMode: Integrated
 authenticationTrigger: Always
@@ -9,7 +9,7 @@ configuration:
 
   isAgentConnectable: true
   gPTSettings:
-    defaultSchemaName: hssfin_HSSCFOOrchestrator.gpt.default
+    defaultSchemaName: ${COPILOT_SCHEMA_NAME}.gpt.default
 
   aISettings:
     useModelKnowledge: false

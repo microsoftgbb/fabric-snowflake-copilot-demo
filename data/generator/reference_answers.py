@@ -14,9 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from hssfin import config as C  # noqa: E402
-from hssfin.budget import phase_budget  # noqa: E402
-from hssfin.io import read_csv  # noqa: E402
+from heath_services_fin import config as C  # noqa: E402
+from heath_services_fin.budget import phase_budget  # noqa: E402
+from heath_services_fin.io import read_csv  # noqa: E402
 
 UNITS = C.MODELLED_UNITS
 NAMES = {u: C.UNITS[u]["UnitName"] for u in UNITS}
@@ -47,7 +47,7 @@ def main():
     phased = phase_budget(bud)
     as_of = C.AS_OF_DATE
     ans = {"as_of": str(as_of), "scenario_version": C.SCENARIO_VERSION, "currency": "CAD",
-           "notice": "Synthetic demonstration data - not AHS results."}
+           "notice": "Synthetic demonstration data - fictional Heath Services."}
 
     def actual(start, end, unit=None, accounts=None):
         return sum(D(r["ActualAmount"]) for r in fin if r["PostingType"] == "Actual" and start <= r["FinanceDate"] <= end

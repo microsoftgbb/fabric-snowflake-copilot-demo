@@ -13,13 +13,13 @@ beginDialog:
   actions:
     - kind: InvokeConnectorAction
       id: searchDocs_fd01
-      connectionReference: hssfin_HSSCFOOrchestrator.shared_new-5fhss-20m365-20context-20search-5f4ff8a717ed4361d3.96fb24a8ec1c4ae1b515fbe80c7c7daa
+      connectionReference: ${M365_CONNECTION_REFERENCE}
       connectionProperties:
         mode: Invoker
       operationId: SearchM365
       input:
         binding:
-          query: https://caldova63232896.sharepoint.com/sites/wiqs-prairie-valley-labour-site
+          query: ${SHAREPOINT_SITE_URL}
           entityType: siteFiles
       output:
         kind: SingleVariableOutputBinding
@@ -57,7 +57,7 @@ beginDialog:
 
         - kind: InvokeConnectorAction
           id: readDoc_fd08
-          connectionReference: hssfin_HSSCFOOrchestrator.shared_new-5fhss-20m365-20context-20search-5f4ff8a717ed4361d3.96fb24a8ec1c4ae1b515fbe80c7c7daa
+          connectionReference: ${M365_CONNECTION_REFERENCE}
           connectionProperties:
             mode: Invoker
           operationId: SearchM365

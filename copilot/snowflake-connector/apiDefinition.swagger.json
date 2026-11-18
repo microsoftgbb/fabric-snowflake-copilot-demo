@@ -1,11 +1,11 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "HSS Snowflake Clinical Demand",
-    "description": "Synthetic PoC: ask natural-language clinical demand and inpatient capacity questions (Snowflake Cortex Analyst over a governed semantic view) and run the generated read-only SQL as the signed-in user (Entra ID External OAuth, role HSS_DEMO_ROLE). Data is synthetic - not AHS data.",
+    "title": "Heath Services Snowflake Clinical Demand",
+    "description": "Synthetic Heath Services clinical demand and inpatient capacity: Cortex Analyst generates SQL, then SQL API executes under read-only HEATH_SERVICES_DEMO_ROLE. The orchestrator uses a shared maker connection, not requesting-user authorization.",
     "version": "1.0"
   },
-  "host": "ssthvar-vt17452.snowflakecomputing.com",
+  "host": "${SNOWFLAKE_HOST}",
   "basePath": "/",
   "schemes": ["https"],
   "consumes": ["application/json"],
@@ -95,7 +95,7 @@
       "post": {
         "operationId": "RunClinicalQuery",
         "summary": "Run the generated clinical SQL (read-only)",
-        "description": "Step 2 of 2 - never call this first. Call it only after AskClinicalDemand has returned a SQL statement for the current question, and pass that statement exactly as returned. Never write, guess or edit SQL yourself: table and column names are only known to AskClinicalDemand, and any other SQL fails. Executes the statement as the signed-in user with the read-only HSS_DEMO_ROLE. Returns column metadata and rows. Data is synthetic.",
+        "description": "Step 2 of 2: call AskClinicalDemand first and pass its SQL statement unchanged. This sequence is a tool-use instruction, not authorization. Executes through the shared maker connection with read-only HEATH_SERVICES_DEMO_ROLE; Snowflake grants enforce permissions. Returns column metadata and rows. Data is synthetic.",
         "parameters": [
           {"name": "X-Snowflake-Authorization-Token-Type", "in": "header", "required": true, "type": "string", "default": "OAUTH", "x-ms-visibility": "internal"},
           {"name": "Accept", "in": "header", "required": true, "type": "string", "default": "application/json", "x-ms-visibility": "internal"},
@@ -106,8 +106,8 @@
               "required": ["statement", "warehouse", "role", "timeout"],
               "properties": {
                 "statement": {"type": "string", "description": "The statement field of the sql content item returned by AskClinicalDemand for this question, copied exactly. Never write or modify SQL yourself."},
-                "warehouse": {"type": "string", "default": "HSS_DEMO_WH", "x-ms-visibility": "internal"},
-                "role": {"type": "string", "default": "HSS_DEMO_ROLE", "x-ms-visibility": "internal"},
+                "warehouse": {"type": "string", "default": "HEATH_SERVICES_DEMO_WH", "x-ms-visibility": "internal"},
+                "role": {"type": "string", "default": "HEATH_SERVICES_DEMO_ROLE", "x-ms-visibility": "internal"},
                 "timeout": {"type": "integer", "default": 60, "x-ms-visibility": "internal"}
               }
             }

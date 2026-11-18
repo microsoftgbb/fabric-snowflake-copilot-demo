@@ -4,8 +4,8 @@ apiVersion: v1
 kind: Service
 metadata:
   name: oracle-hrfin
-  namespace: hss-onprem
-  labels: {app: oracle-hrfin, project: hss-finance-poc}
+  namespace: heath-services-onprem
+  labels: {app: oracle-hrfin, project: heath-services-finance-poc}
   annotations:
     service.beta.kubernetes.io/azure-load-balancer-internal: "true"
 spec:
@@ -20,8 +20,8 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: oracle-hrfin
-  namespace: hss-onprem
-  labels: {app: oracle-hrfin, project: hss-finance-poc}
+  namespace: heath-services-onprem
+  labels: {app: oracle-hrfin, project: heath-services-finance-poc}
 spec:
   serviceName: oracle-hrfin
   replicas: 1
@@ -29,10 +29,8 @@ spec:
     matchLabels: {app: oracle-hrfin}
   template:
     metadata:
-      labels: {app: oracle-hrfin, project: hss-finance-poc}
+      labels: {app: oracle-hrfin, project: heath-services-finance-poc}
     spec:
-      nodeSelector:
-        agentpool: nodepool1
       securityContext:
         fsGroup: 54321
       containers:

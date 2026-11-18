@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/asofio/workiq-content-stager/main/skills/workiq-content-stager/stager/schema/manifest.schema.json",
   "schemaVersion": 1,
-  "tenant": "caldova63232896.onmicrosoft.com",
+  "tenant": "${M365_TENANT_DOMAIN}",
   "scenario": {
     "id": "prairie-valley-labour",
     "title": "Prairie Valley Regional Hospital: respiratory season labour pressure",
     "summary": "Finance closed October at Prairie Valley Regional Hospital with a small labour overspend that hid premium-pay pressure in Medicine 2. In early November respiratory admissions of older patients climbed, Medicine 2 started taking respiratory overflow, sick calls rose and an incentive-shift program started. Finance, the CFO and the Medicine 2 unit manager discuss it over email and chat, and the CFO sets up a November labour outlook review.",
     "organisation": {
       "name": "Prairie Valley Regional Hospital",
-      "context": "A regional hospital in Alberta with three inpatient units in scope: Medicine 1 (36 beds), Medicine 2 (32 beds) and Respiratory/Isolation (22 beds). Fiscal year starts in April, so October is P7 and November is P8."
+      "context": "A regional hospital in a fictional region with three inpatient units in scope: Medicine 1 (36 beds), Medicine 2 (32 beds) and Respiratory/Isolation (22 beds). Fiscal year starts in April, so October is P7 and November is P8."
     },
     "timeZone": "America/Edmonton",
     "anchorDate": "today",
@@ -21,20 +21,20 @@
   "people": [
     {
       "key": "cfo",
-      "upn": "admin@caldova63232896.onmicrosoft.com",
-      "displayName": "Microsoft Administrator",
+      "upn": "${CFO_UPN}",
+      "displayName": "Demo CFO",
       "role": "Chief Financial Officer; owns the labour budget and month-end forecast"
     },
     {
       "key": "claudia",
-      "upn": "ClaudiaM@Caldova63232896.OnMicrosoft.com",
-      "displayName": "Claudia Mazzanti",
+      "upn": "${FINANCE_ANALYST_UPN}",
+      "displayName": "Finance analyst",
       "role": "Senior Finance Analyst, Acute Medicine; drafts and approves month-end variance commentary"
     },
     {
       "key": "david",
-      "upn": "DavidM@Caldova63232896.OnMicrosoft.com",
-      "displayName": "David Mallory",
+      "upn": "${UNIT_MANAGER_UPN}",
+      "displayName": "Unit manager",
       "role": "Unit Manager, Medicine 2; budget holder for cost centre CC-MED2"
     }
   ],

@@ -5,7 +5,7 @@
         "type": "oauthSetting",
         "oAuthSettings": {
           "identityProvider": "aad",
-          "clientId": "b2701470-cd1b-42f7-931a-d5f2a0984de2",
+          "clientId": "${FINANCE_CONNECTOR_CLIENT_ID}",
           "scopes": [],
           "redirectMode": "Global",
           "redirectUrl": "https://global.consent.azure-apim.net/redirect",
@@ -19,7 +19,7 @@
               "value": "https://login.microsoftonline.com"
             },
             "tenantId": {
-              "value": "95287129-9bbb-4084-8485-dc845ae7d143"
+              "value": "${ENTRA_TENANT_ID}"
             },
             "resourceUri": {
               "value": "https://analysis.windows.net/powerbi/api"
@@ -34,8 +34,8 @@
     "iconBrandColor": "#117865",
     "capabilities": [],
     "policyTemplateInstances": [],
-    "publisher": "HSS PoC",
-    "stackOwner": "HSS PoC",
+    "publisher": "Heath Services PoC",
+    "stackOwner": "Heath Services PoC",
     "scriptOperations": [
       "GetFinanceView"
     ]

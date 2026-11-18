@@ -1,6 +1,6 @@
 -- Snowflake Cortex layer over the synthetic clinical data (Iceberg tables stored in OneLake).
 USE ROLE ACCOUNTADMIN;
-USE WAREHOUSE HSS_DEMO_WH;
+USE WAREHOUSE HEATH_SERVICES_DEMO_WH;
 USE DATABASE CLINICAL_DEMO;
 
 CREATE OR REPLACE SEMANTIC VIEW CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV
@@ -86,80 +86,7 @@ CREATE OR REPLACE SEMANTIC VIEW CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV
     history.prior_season_respiratory_admissions AS SUM(history.f_prior_resp_admissions) COMMENT = 'Prior-season hospital respiratory admissions',
     history.prior_season_respiratory_ed_visits AS SUM(history.f_prior_resp_ed_visits) COMMENT = 'Prior-season hospital respiratory ED visits'
   )
-  COMMENT = 'Synthetic clinical demand and inpatient capacity for the HSS CFO predictive finance PoC. Not AHS data.'
+  COMMENT = 'Synthetic clinical demand and inpatient capacity for the Heath Services CFO predictive finance PoC. Fictional Heath Services data.'
   AI_SQL_GENERATION 'All data is synthetic for Prairie Valley Regional Hospital (fictional). The latest observed date is 2026-11-15; never imply data after it. Demand metrics are hospital level only; for unit-level demand use allocation metrics. Express occupancy as a percentage. Compare periods using the same number of days or per-day averages.';
 
-GRANT SELECT ON SEMANTIC VIEW CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV TO ROLE HSS_DEMO_ROLE;
-
-CREATE OR REPLACE AGENT CLINICAL_DEMO.AGENTS.ACUTE_CARE_CLINICAL_AGENT
-  COMMENT = 'Clinical demand and inpatient capacity agent for the HSS CFO predictive finance PoC (synthetic data)'
-  PROFILE = '{"display_name": "Acute Care Clinical Demand (Snowflake)", "color": "blue"}'
-  FROM SPECIFICATION
-  $$
-  models:
-    orchestration: auto
-  orchestration:
-    budget:
-      seconds: 60
-      tokens: 16000
-  instructions:
-    response: "Start every numerical answer with 'Synthetic demonstration data - not AHS results.' State the period and unit. Give a one-sentence finding, a compact table, then a short explanation. Use 'associated with' or 'coincides with' - never claim causation. Do not give clinical advice. The latest observed date is 15 Nov 2026; never present later dates as actuals. You only cover clinical demand and inpatient capacity; for labour cost, staffing budget or forecasts say that the Fabric Finance Predictive agent answers those."
-    orchestration: "Use the ClinicalDemand analyst tool for every data question about ED visits, respiratory admissions, age/acuity mix, occupancy, census, surge beds, length of stay, delayed discharge, isolation, constant observation, admissions by unit, overflow and the prior respiratory season."
-    sample_questions:
-      - question: "How have respiratory admissions changed in the last two weeks compared with early October?"
-      - question: "What share of respiratory admissions in November were aged 75 and over?"
-      - question: "Which unit had the highest occupancy and how many surge bed days in November so far?"
-      - question: "How does this season's respiratory demand compare with the same weeks last season?"
-  tools:
-    - tool_spec:
-        type: "cortex_analyst_text_to_sql"
-        name: "ClinicalDemand"
-        description: "Synthetic clinical demand (ED visits, admissions by age/acuity/diagnosis), inpatient capacity (census, occupancy, surge beds, LOS, delayed discharge, isolation, constant observation), admissions by receiving unit and the prior respiratory season for Prairie Valley Regional Hospital."
-  tool_resources:
-    ClinicalDemand:
-      semantic_view: "CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV"
-      execution_environment:
-        type: "warehouse"
-        warehouse: "HSS_DEMO_WH"
-  $$;
-
-GRANT USAGE ON AGENT CLINICAL_DEMO.AGENTS.ACUTE_CARE_CLINICAL_AGENT TO ROLE HSS_DEMO_ROLE;
-
-CREATE OR REPLACE MCP SERVER CLINICAL_DEMO.AGENTS.HSS_CLINICAL_MCP
-  FROM SPECIFICATION $$
-    tools:
-      - name: "acute-care-clinical-agent"
-        type: "CORTEX_AGENT_RUN"
-        identifier: "CLINICAL_DEMO.AGENTS.ACUTE_CARE_CLINICAL_AGENT"
-        title: "Acute Care Clinical Demand Agent (Snowflake)"
-        description: "Answers questions about synthetic clinical demand and inpatient capacity: respiratory ED visits and admissions, age 75+ share, occupancy, surge beds, length of stay, isolation, constant observation and overflow by unit."
-        annotations:
-          readOnlyHint: true
-          destructiveHint: false
-      - name: "clinical-demand-analyst"
-        type: "CORTEX_ANALYST_MESSAGE"
-        identifier: "CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV"
-        title: "Clinical Demand Semantic View (Cortex Analyst)"
-        description: "Text-to-SQL over the synthetic clinical demand and inpatient capacity semantic view. Returns SQL; run it with clinical-sql-readonly."
-      - name: "clinical-sql-readonly"
-        type: "GENERIC"
-        identifier: "CLINICAL_DEMO.AGENTS.RUN_CLINICAL_QUERY"
-        title: "Run read-only clinical SQL"
-        description: "Runs ONE read-only SELECT generated by clinical-demand-analyst against CLINICAL_DEMO.CLINICAL and returns up to 200 rows."
-        annotations:
-          readOnlyHint: true
-          destructiveHint: false
-          idempotentHint: true
-        config:
-          type: "procedure"
-          warehouse: "HSS_DEMO_WH"
-          input_schema:
-            type: "object"
-            properties:
-              sql_text:
-                type: "string"
-                description: "The SQL statement returned by clinical-demand-analyst"
-            required: ["sql_text"]
-  $$;
-
-GRANT USAGE ON MCP SERVER CLINICAL_DEMO.AGENTS.HSS_CLINICAL_MCP TO ROLE HSS_DEMO_ROLE;
+GRANT SELECT ON SEMANTIC VIEW CLINICAL_DEMO.AGENTS.CLINICAL_DEMAND_SV TO ROLE HEATH_SERVICES_DEMO_ROLE;

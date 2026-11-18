@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">Heath Services | One conversation, three perspectives</title>
+<desc id="description">Logical marketing architecture connecting Oracle, Snowflake, Fabric and Microsoft 365 through a Copilot Studio orchestrator.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#495057"/></marker></defs>
+<rect width="1600" height="900" fill="#ffffff"/>
+<text x="60" y="55.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000" font-weight="700">HEATH SERVICES  /  CONNECTED INTELLIGENCE</text>
+<text x="60" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#000000" font-weight="700">One conversation. Three trusted perspectives.</text>
+<text x="60" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000">Connect the systems you have to the decisions people need to make.</text>
+<text x="60" y="268.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000" font-weight="700">BUSINESS SIGNALS</text>
+<text x="500" y="268.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000" font-weight="700">GOVERNED TOOLS AND CONTEXT</text>
+<text x="1100" y="268.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000" font-weight="700">COPILOT EXPERIENCE</text>
+<polyline points="420,365 500,365" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="420,535 500,535" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="420,705 500,705" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1020,365 1060,365 1060,450 1100,450" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1020,535 1100,535" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1020,705 1060,705 1060,570 1100,570" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1320,590 1320,650" fill="none" stroke="#495057" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="300" width="360" height="130" rx="20" fill="#F3F2F1" stroke="#495057" stroke-width="2"/>
+<text x="80" y="337.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Oracle</text>
+<text x="80" y="376.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Workforce and finance</text>
+<text x="80" y="402.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Gateway ingestion into Fabric</text>
+<rect x="60" y="470" width="360" height="130" rx="20" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
+<text x="80" y="507.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Snowflake + OneLake</text>
+<text x="80" y="546.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Clinical demand / Iceberg</text>
+<text x="80" y="572.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Same source files for Fabric</text>
+<rect x="60" y="640" width="360" height="130" rx="20" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
+<text x="80" y="677.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Microsoft 365</text>
+<text x="80" y="716.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Mail, Teams, calendar, files</text>
+<text x="80" y="742.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Operational context</text>
+<rect x="500" y="300" width="520" height="130" rx="20" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
+<text x="525" y="337.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Microsoft Fabric</text>
+<text x="525" y="376.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Semantic model + fixed finance views</text>
+<text x="525" y="402.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Demand-driven forecasts and scenarios</text>
+<rect x="500" y="470" width="520" height="130" rx="20" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
+<text x="525" y="507.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Snowflake Cortex Analyst</text>
+<text x="525" y="546.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Clinical semantic view -&gt; SQL API</text>
+<text x="525" y="572.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Detailed clinical drill-downs</text>
+<rect x="500" y="640" width="520" height="130" rx="20" fill="#E8DAEF" stroke="#5C2D91" stroke-width="2"/>
+<text x="525" y="677.0" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#000000" font-weight="700">Microsoft Graph</text>
+<text x="525" y="716.0" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Search and document retrieval</text>
+<text x="525" y="742.6" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#000000">Requesting user&#x27;s permissions</text>
+<rect x="1100" y="390" width="440" height="200" rx="20" fill="#DFF6DD" stroke="#107C10" stroke-width="2"/>
+<text x="1125" y="439.0" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#000000" font-weight="700">Copilot Studio</text>
+<text x="1125" y="485.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Orchestrates tools and sources</text>
+<text x="1125" y="513.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Labels facts, forecasts and options</text>
+<text x="1125" y="541.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">Human approval before action</text>
+<rect x="1100" y="650" width="440" height="120" rx="20" fill="#CFE4FA" stroke="#0078D4" stroke-width="2"/>
+<text x="1125" y="698.0" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#000000" font-weight="700">Microsoft 365 Copilot</text>
+<text x="1125" y="740.0" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#000000">CFO and operational leaders</text>
+<text x="60" y="818.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Logical view: clinical files also feed Fabric through OneLake shortcuts; derived forecast tables are materialized.</text>
+<text x="60" y="843.2" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Synthetic demo. Finance / clinical connections are shared; Microsoft 365 content access is per user.</text>
+</svg>

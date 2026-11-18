@@ -13,3 +13,8 @@ workiq/*/.stager-state/
 # agent scratch and debug output
 .scratch/
 .dbg-fallback/
+deployment/
+.env
+.env.*
+!.env.example
+.local-validation/

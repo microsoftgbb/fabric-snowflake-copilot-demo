@@ -1,4 +1,6 @@
 """Generate script.csx and apiDefinition.swagger.json from views.py."""
+from pathlib import Path
+
 import json
 from views import VIEWS
 
@@ -72,7 +74,7 @@ script = '''public class Script : ScriptBase
         result.Content = CreateJsonContent(new JObject
         {
             ["view"] = view,
-            ["source"] = "Fabric semantic model governed measures (synthetic demonstration data - not AHS results)",
+            ["source"] = "Fabric semantic model governed measures (synthetic demonstration data - fictional Heath Services)",
             ["currency"] = "CAD",
             ["rows"] = rows.ToString(Newtonsoft.Json.Formatting.None)
         }.ToString());
@@ -80,11 +82,12 @@ script = '''public class Script : ScriptBase
     }
 }
 ''' % cs_entries
-open("script.csx", "w").write(script)
+HERE = Path(__file__).resolve().parent
+(HERE / "script.csx").write_text(script)
 
 swagger = {
     "swagger": "2.0",
-    "info": {"title": "HSS Finance Views", "version": "1.0",
+    "info": {"title": "Heath Services Finance Views", "version": "1.0",
              "description": "Governed finance views from the Fabric semantic model (synthetic PoC)."},
     "host": "api.powerbi.com", "basePath": "/", "schemes": ["https"],
     "consumes": ["application/json"], "produces": ["application/json"],
@@ -94,8 +97,8 @@ swagger = {
         "description": "Fast governed finance numbers for one view. Report values exactly as returned.",
         "x-ms-visibility": "important",
         "parameters": [
-            {"name": "groupId", "in": "path", "required": True, "type": "string", "default": "7feab92a-3dfc-44e7-979a-b4aeec04ef90", "x-ms-visibility": "internal"},
-            {"name": "datasetId", "in": "path", "required": True, "type": "string", "default": "06099ef0-5441-45da-9745-a9607299f7dc", "x-ms-visibility": "internal"},
+            {"name": "groupId", "in": "path", "required": True, "type": "string", "default": "${FABRIC_WORKSPACE_ID}", "x-ms-visibility": "internal"},
+            {"name": "datasetId", "in": "path", "required": True, "type": "string", "default": "${FABRIC_MODEL_ID}", "x-ms-visibility": "internal"},
             {"name": "body", "in": "body", "required": True, "schema": {"type": "object", "required": ["view"], "properties": {
                 "view": {"type": "string", "title": "View", "enum": list(VIEWS), "description": "october_variance, pay_period, november_forecast, scenarios or demand_signal"}}}}],
         "responses": {"200": {"description": "Rows", "schema": {"type": "object", "properties": {
@@ -104,5 +107,5 @@ swagger = {
     "securityDefinitions": {"oauth2-auth": {"type": "oauth2", "flow": "accessCode", "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize", "tokenUrl": "https://login.windows.net/common/oauth2/authorize", "scopes": {}}},
     "security": [{"oauth2-auth": []}],
 }
-json.dump(swagger, open("apiDefinition.swagger.json", "w"), indent=2)
+json.dump(swagger, (HERE / "apiDefinition.swagger.json").open("w"), indent=2)
 print("built", len(script), "chars")

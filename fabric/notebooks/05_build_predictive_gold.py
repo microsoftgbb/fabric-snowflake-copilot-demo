@@ -1,4 +1,4 @@
-# Notebook 05 - Build Predictive Gold (main cell; hssfin package is injected by deploy_notebooks.py)
+# Notebook 05 - Build Predictive Gold (main cell; heath_services_fin package is injected by deploy_notebooks.py)
 # Reads: snowflake_clinical.* (OneLake shortcuts to Snowflake-managed Iceberg tables - no copy)
 #        oracle_hrfin.*       (landed from the simulated on-prem Oracle through the data gateway)
 # Writes: fin_predictive.* conformed dimensions, staffing-cost bridge, phased budget, forecasts.
@@ -9,14 +9,14 @@ from decimal import Decimal
 
 from pyspark.sql import types as T
 
-from hssfin import config as C
-from hssfin.budget import phase_budget
-from hssfin.build import dimension_rows
-from hssfin.forecast import build_forecast
-from hssfin.schemas import ORACLE_TABLES, REFERENCE_TABLES, SNOWFLAKE_TABLES
-from hssfin.sim import COST_TO_ACCOUNT, cost_lines
+from heath_services_fin import config as C
+from heath_services_fin.budget import phase_budget
+from heath_services_fin.build import dimension_rows
+from heath_services_fin.forecast import build_forecast
+from heath_services_fin.schemas import ORACLE_TABLES, REFERENCE_TABLES, SNOWFLAKE_TABLES
+from heath_services_fin.sim import COST_TO_ACCOUNT, cost_lines
 
-FILES = "abfss://7feab92a-3dfc-44e7-979a-b4aeec04ef90@onelake.dfs.fabric.microsoft.com/0252d75b-2a29-48a6-a4b4-baf552e29759/Files"
+FILES = "abfss://${FABRIC_WORKSPACE_ID}@onelake.dfs.fabric.microsoft.com/${FABRIC_LAKEHOUSE_ID}/Files"
 TARGET = "fin_predictive"
 SOURCES = {
     "clinical_demand": ("snowflake_clinical.clinical_demand", SNOWFLAKE_TABLES["clinical_demand"]),
@@ -148,7 +148,7 @@ for name in REFERENCE_TABLES:
 write("as_of", [{"AsOfDate": C.AS_OF_DATE, "ScenarioVersion": C.SCENARIO_VERSION,
                  "ForecastMethod": "Transparent deterministic run: trailing cohort admissions x prior-season "
                                    "growth; census flow; staffing response rules; effective rates. Low/Base/High.",
-                 "PayPeriodConvention": "Illustrative biweekly (14-day) - not a confirmed AHS convention"}])
+                 "PayPeriodConvention": "Illustrative biweekly (14-day) - not a confirmed organizational convention"}])
 write("fact_workforce_staffing", bridge)
 write("dim_account_category", [
     {"AccountCategory": a, "SortOrder": i + 1,

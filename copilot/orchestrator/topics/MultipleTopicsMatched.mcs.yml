@@ -43,4 +43,4 @@ beginDialog:
           actions:
             - kind: ReplaceDialog
               id: YZXRDb
-              dialog: hssfin_HSSCFOOrchestrator.topic.Fallback
+              dialog: ${COPILOT_SCHEMA_NAME}.topic.Fallback

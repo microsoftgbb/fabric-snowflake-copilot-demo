@@ -32,7 +32,7 @@ beginDialog:
           actions:
             - kind: BeginDialog
               id: dn94DC
-              dialog: hssfin_HSSCFOOrchestrator.topic.EndofConversation
+              dialog: ${COPILOT_SCHEMA_NAME}.topic.EndofConversation
 
         - id: condition_DGc1Wy-item-1
           condition: =Topic.EndConversation = false

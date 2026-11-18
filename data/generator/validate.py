@@ -17,9 +17,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from hssfin import config as C  # noqa: E402
-from hssfin.io import read_csv  # noqa: E402
-from hssfin.schemas import ORACLE_TABLES, REFERENCE_TABLES, SNOWFLAKE_TABLES  # noqa: E402
+from heath_services_fin import config as C  # noqa: E402
+from heath_services_fin.io import read_csv  # noqa: E402
+from heath_services_fin.schemas import ORACLE_TABLES, REFERENCE_TABLES, SNOWFLAKE_TABLES  # noqa: E402
 
 CENT = Decimal("0.01")
 results = []

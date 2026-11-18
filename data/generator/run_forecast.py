@@ -8,10 +8,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from hssfin import config as C  # noqa: E402
-from hssfin.forecast import backtest, build_forecast, month_end  # noqa: E402
-from hssfin.io import read_csv, write_csv  # noqa: E402
-from hssfin.schemas import FORECAST_TABLES, ORACLE_TABLES, SNOWFLAKE_TABLES  # noqa: E402
+from heath_services_fin import config as C  # noqa: E402
+from heath_services_fin.forecast import backtest, build_forecast, month_end  # noqa: E402
+from heath_services_fin.io import read_csv, write_csv  # noqa: E402
+from heath_services_fin.schemas import FORECAST_TABLES, ORACLE_TABLES, SNOWFLAKE_TABLES  # noqa: E402
 
 
 def load(folder: Path, names) -> dict:

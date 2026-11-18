@@ -1,4 +1,4 @@
-"""Extend '05 - HSS Shared Services Model' with the Predictive Finance star schema (Direct Lake).
+"""Extend '05 - Heath Services Shared Services Model' with the Predictive Finance star schema (Direct Lake).
 
 Clinical facts bind DIRECTLY to the snowflake_clinical.* OneLake shortcuts (Snowflake-managed Iceberg,
 no copy). Workforce/finance facts come from fin_predictive.* (landed from the simulated on-prem Oracle).
@@ -6,30 +6,33 @@ Existing tables, measures and relationships are left untouched.
 
 Usage: FABRIC_TOKEN=... STORAGE_TOKEN=... python extend_semantic_model.py [--dry-run]
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import argparse
 import base64
 import json
 import os
 import re
-import sys
 import time
 import urllib.request
 import uuid
-from pathlib import Path
 
 API = "https://api.fabric.microsoft.com/v1"
-WS = "7feab92a-3dfc-44e7-979a-b4aeec04ef90"
-MODEL = "06099ef0-5441-45da-9745-a9607299f7dc"
+WS = required("FABRIC_WORKSPACE_ID")
+MODEL = required("FABRIC_MODEL_ID")
 ROOT = Path(__file__).resolve().parent
-BACKUP = ROOT / "backup-20261112" / "semantic_model"
+BACKUP = Path(required("SEMANTIC_MODEL_BASE_PATH"))
 OUT = ROOT / "semantic_model_build"
-NS = uuid.UUID("6f1c1f0e-7a52-4d6b-9a3e-1d0c2b9e5a11")
+NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://example.invalid/heath-services/finance-model")
 ACRONYMS = {"ED", "LOS", "PP"}
 
 # (table name, schema, entity, description, hidden columns)
 TABLES = [
     ("Calendar Day", "fin_predictive", "dim_day", "Daily calendar with fiscal period (April fiscal year), illustrative 14-day pay period and respiratory season week.", []),
-    ("Pay Period", "fin_predictive", "dim_pay_period", "Illustrative biweekly (14-day) pay periods - not a confirmed AHS convention.", []),
+    ("Pay Period", "fin_predictive", "dim_pay_period", "Illustrative biweekly (14-day) pay periods - not a confirmed organizational convention.", []),
     ("Hospital", "fin_predictive", "dim_hospital", "Fictional hospital for the synthetic PoC (Prairie Valley Regional Hospital).", []),
     ("Unit", "fin_predictive", "dim_unit", "Inpatient units. U-OTHER represents admissions to units outside the PoC scope.", []),
     ("Cost Centre", "fin_predictive", "dim_cost_centre", "Nursing cost centres for the modelled units.", []),
@@ -279,7 +282,7 @@ def call(method, path, body=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--schemas", default="/tmp/schemas.json")
+    ap.add_argument("--schemas", required=True, help="Local Delta schema JSON from delta_schemas.py")
     args = ap.parse_args()
     schemas = json.loads(Path(args.schemas).read_text())
 

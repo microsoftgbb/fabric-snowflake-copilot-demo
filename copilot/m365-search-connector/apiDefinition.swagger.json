@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "HSS M365 Context Search",
+    "title": "Heath Services M365 Context Search",
     "description": "Synthetic PoC: search the signed-in user's Microsoft 365 email, Teams chats and channel messages, calendar events and SharePoint/OneDrive files through Microsoft Graph search. Results are permission-trimmed to what the user can already see.",
     "version": "1.0"
   },

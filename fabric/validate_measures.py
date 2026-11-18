@@ -2,14 +2,17 @@
 
 Usage: PBI_TOKEN=... python validate_measures.py
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo_config import required
+
 import json
 import os
-import sys
 import urllib.request
-from pathlib import Path
 
-GROUP = "7feab92a-3dfc-44e7-979a-b4aeec04ef90"
-DATASET = "06099ef0-5441-45da-9745-a9607299f7dc"
+GROUP = required("FABRIC_WORKSPACE_ID")
+DATASET = required("FABRIC_MODEL_ID")
 REF = json.loads((Path(__file__).resolve().parents[1] / "data" / "out" / "reference_answers.json").read_text())
 UNITS = {"U-MED1": "U-MED1", "U-MED2": "U-MED2", "U-RESP": "U-RESP", "HOSPITAL": None}
 
