@@ -16,6 +16,28 @@ Assets: M365 Copilot (agent *Heath Services CFO Orchestrator*), the fixed Fabric
 | 6:00 | **4 Anticipate (#3) – the finale** | **"What emerging clinical demand is likely to put us over our staffing budget this month, and what can we do about it?"** | Respiratory admissions 4.3/day (prior 28 days) → **6.4/day** (last 7 days), **64% aged 75+** (was 56%). Occupancy above staffed beds, with surge beds open. Nov budget **$2.20M**: run-rate says $2.34M (+6.5%), but the demand-driven forecast says **$2.65M (+20.5%)**, range $2.55M–$2.70M. **Medicine 2 looks fine on run-rate (−1.3%) but is +20.3% demand-driven.** Options (illustrative, rest of Nov): discharge-barrier action −$27.1k · earlier scheduling −$15.5k · pre-planned incentive shifts −$8.5k · float pool −$7.2k · demand surge stress test +$32.6k. Each comes with constraints and the human approvals required | Report page 4 |
 | 9:00 | Close | "What would need to be true to trust this?" | Every number is a governed measure; forecasts are transparent and back-tested; options need human approval and must respect staffing requirements and labour agreements | Report → Lineage |
 
+## Microsoft IQ segment (6 min)
+
+Three Microsoft IQ business plugins, shared with the demo users' security group as Users:
+
+| Plugin | Sources |
+|---|---|
+| Variance Commentary | Shared services semantic model; October variance commentary; Medicine 2 huddle notes; October variance emails; November labour outlook |
+| Finance Q&A | Shared services semantic model; Finance and Operations SharePoint site; cihi.ca (Web IQ, benchmarks only) |
+| Clinical Demand & Cost | Shared services semantic model; ontology; Respiratory Activity Bulletin; Medicine 2 huddle notes; November labour outlook meeting |
+
+1. **Build view.** Show the plugins, their Work IQ, Fabric IQ and Web IQ sources, and the "when to use" rules: numbers only from the semantic model, commentary is a draft for analyst review, options are not approved.
+2. **Governance.** Open Manage access: the plugins are shared with a security group, and answers are trimmed to what each person can open.
+3. **Finance Q&A.** In the Microsoft IQ Copilot pane, ask how the incentive shift program works and when it ends. Expect $25/$15/$10 per hour, 9 Nov to 6 Dec 2026, and CFO approval for any extension.
+4. **Clinical Demand & Cost.** Ask the CFO question. Expect the respiratory surge in older patients, the Medicine 2 pressures and the options, with a statement that budget exposure isn't verified.
+5. **Governed numbers.** As the Finance analyst in Microsoft 365 Copilot Chat, paste the CFO Predictive Finance report link with the question. Fabric IQ runs DAX against the semantic model with her permissions. Expect October +$30,699.61 (1.5%); Medicine 2 at 744 vacancy, 662 float pool and 492 overtime hours; admissions 4.3 to 6.4 per day; share aged 75+ 56.3% to 64.4%; run-rate +6.5% vs Low/Base/High +16.2%/+20.5%/+22.8%.
+
+Known limits (preview, checked 3 Dec 2026):
+
+- The Microsoft IQ Copilot pane reads semantic model and data agent metadata only and returns no values, so governed numbers come from step 5.
+- A Power BI report can't be added as a plugin source; its URL is treated as a Web IQ site.
+- Copilot Chat may add derived comparisons such as "+51%". The orchestrator agent's no-derived-numbers rule doesn't apply there.
+
 ## Talking points for the "aha" moments
 - **The run-rate trap:** Medicine 2 is −1.3% on the run-rate and +20.3% on the demand-driven forecast. The same data, read forward, shows a different decision.
 - **Connected data, no migration:** the clinical tables stay in Snowflake; Fabric reads the same Iceberg files in OneLake. Oracle stays the system of record for HR/Finance.
